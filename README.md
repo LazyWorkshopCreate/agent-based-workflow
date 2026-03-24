@@ -1,0 +1,82 @@
+# Agent-Based Workflow Template
+
+A ready-to-use repository template for **agent-driven software development** using GitHub Copilot (and Claude Code).
+
+Clone this template, customize the project-specific sections, and start building with a structured, stage-based delivery lifecycle powered by AI agents.
+
+## Quick Start
+
+1. **Copy this template** into your new project repository.
+2. **Edit** `.github/copilot-instructions.md` — fill in the `[PROJECT CUSTOMIZATION]` sections with your repository purpose, code layout, service boundaries, and active working set.
+3. **Edit** `AGENTS.md` and `CLAUDE.md` — add your repository's static facts (project structure, service list, runtime constraints).
+4. **Create your first design doc** under `docs/design/` using a template from `docs/templates/`.
+5. **Start working** — use the prompts and skills to drive development through the staged lifecycle.
+
+## Repository Structure
+
+```
+.github/
+  copilot-instructions.md           # Behavioral instructions for Copilot
+  workflow-decision-tree.md         # Decision guide for choosing the right workflow
+  agents/                           # Parent-coordinated worker subagents
+  prompts/                          # One-shot slash-command entry points
+  skills/                           # Multi-step repeatable workflows
+docs/
+  README.md                         # Documentation management rules
+  design/                           # Live technical design (source of truth)
+  decisions/                        # Accepted implementation decisions
+  plans/                            # Implementation baselines and sequencing
+  status/                           # Active closure items and outstanding gaps
+  reference/                        # Long-lived technical evidence
+  templates/                        # Standard document structures
+AGENTS.md                           # Static repository facts (for Copilot)
+CLAUDE.md                           # Static repository facts (for Claude Code)
+```
+
+## Delivery Lifecycle
+
+Work progresses through 12 stages. Each stage has a primary skill, prompts for quick entry, and optional subagent delegation.
+
+| Stage | Purpose | Skill | Quick Prompt |
+| --- | --- | --- | --- |
+| 1. Research | Investigate topics, technologies, domains | `topic-research-workflow` | `Conduct Research` |
+| 2. Discover Requirements | Define requirements from research or topics | `requirements-discovery-workflow` | `Discover Requirements` |
+| 3. Clarify Scope | Resolve ambiguous requirements | `requirements-clarification-workflow` | `Clarify Scope` |
+| 4. Gather Evidence | Build evidence maps | `trace-evidence-workflow` | `Trace Evidence` |
+| 5. Resolve Uncertainty | Investigate technical options | `create-technical-spike` | `Research Spike` |
+| 6. Design | Draft technical design | `technical-design-workflow` | `Draft Design` |
+| 7. Plan Delivery | Phase or tranche planning | — | `Plan Implementation` |
+| 8. Break Down | Split into executable slices | `breakdown-feature-implementation` | `Break Down Implementation` |
+| 9. Plan Verification | Layered test coverage | `breakdown-test` | `Break Down Verification` |
+| 10. Execute | Code, verify, commit | `implementation-execution-workflow` | `Run Slice` / `Run Plan` |
+| 11. Review | Prepare or process reviews | — | `Request Review` / `Process Feedback` |
+| 12. Maintain Docs | Rename, move, archive | `document-lifecycle-workflow` | `Maintain Docs` |
+
+## Asset Types
+
+| Asset | Location | Purpose |
+| --- | --- | --- |
+| **Prompts** | `.github/prompts/` | One-shot focused entry points for narrow tasks |
+| **Skills** | `.github/skills/*/SKILL.md` | Multi-step repeatable workflows with staged reasoning |
+| **Agents** | `.github/agents/` | Parent-coordinated worker subagents (never user-facing) |
+| **Templates** | `docs/templates/` | Standard document structures for formal artifacts |
+
+## Customization Guide
+
+### Required Customization
+
+1. **`.github/copilot-instructions.md`** — Replace all `[PROJECT CUSTOMIZATION]` blocks with your project details
+2. **`AGENTS.md`** — Add your repository structure, service list, and static constraints
+3. **`CLAUDE.md`** — Mirror the same static facts for Claude Code compatibility
+
+### Optional Customization
+
+- Add domain-specific agents under `.github/agents/`
+- Add domain-specific prompts under `.github/prompts/`
+- Add reference material under `docs/reference/`
+- Add bounded execution scripts under `.github/skills/implementation-execution-workflow/scripts/`
+- Remove skills or prompts that don't apply to your project
+
+## License
+
+This template is provided as-is for internal use. Customize and extend as needed.
