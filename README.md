@@ -1,5 +1,7 @@
 # Agent-Based Workflow Template
 
+Chinese version: [README.zh-CN.md](README.zh-CN.md)
+
 A ready-to-use repository template for **agent-driven software development** using GitHub Copilot (and Claude Code).
 
 Clone this template, customize the project-specific sections, and start building with a structured, stage-based delivery lifecycle powered by AI agents.
