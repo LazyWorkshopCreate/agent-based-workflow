@@ -420,4 +420,4 @@ AI 编程的瓶颈早已不是"AI 能不能写代码"，而是**"AI 写出的代
 
 ---
 
-*项目开源地址请关注后续更新。欢迎在评论区分享你在 AI 驱动研发中遇到的挑战和实践。*
+*项目开源地址：<https://github.com/LazyWorkshopCreate/agent-based-workflow> 。欢迎在评论区分享你在 AI 驱动研发中遇到的挑战和实践。*
