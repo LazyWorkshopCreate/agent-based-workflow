@@ -1,0 +1,39 @@
+flowchart TD
+    subgraph stage_early["前期阶段"]
+        S1["1. Research<br/>调研主题 / 技术 / 领域"]
+        S2["2. Discover<br/>从调研中提炼需求"]
+        S3["3. Clarify<br/>澄清边界与验收标准"]
+        S4["4. Evidence<br/>建立证据映射"]
+        S5["5. Spike<br/>解决技术不确定性"]
+    end
+
+    subgraph stage_design["设计阶段"]
+        S6["6. Design<br/>产出技术设计 / 接口契约"]
+        S7["7. Plan<br/>制定交付计划"]
+        S8["8. Break Down<br/>拆解为可执行交付切片"]
+        S9["9. Verify Plan<br/>规划验证与验收覆盖"]
+    end
+
+    subgraph stage_exec["执行阶段"]
+        S10["10. Execute<br/>编码 → 验证 → 提交"]
+        S11["11. Review<br/>代码评审"]
+        S12["12. Maintain Docs<br/>文档归档与清理"]
+    end
+
+    S1 --> S2 --> S3 --> S4 --> S5
+    S5 --> S6 --> S7 --> S8 --> S9
+    S9 --> S10 --> S11 --> S12
+
+    subgraph cross["跨阶段工程能力"]
+        D1["系统性调试"]
+        D2["测试驱动开发"]
+        D3["并行代理调度"]
+        D4["隔离工作区"]
+    end
+
+    cross -.->|叠加到任何阶段| stage_exec
+
+    style stage_early fill:#e8f4f8,stroke:#2196F3
+    style stage_design fill:#fff3e0,stroke:#FF9800
+    style stage_exec fill:#e8f5e9,stroke:#4CAF50
+    style cross fill:#fce4ec,stroke:#E91E63

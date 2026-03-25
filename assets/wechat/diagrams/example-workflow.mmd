@@ -1,0 +1,49 @@
+flowchart TD
+    Start["优惠券服务需求"] --> Step1
+
+    subgraph Step1["Step 1: 调研"]
+        R1["Conduct Research Prompt"]
+        R2["topic-research-workflow Skill"]
+        R3["Evidence Scout Agent"]
+        R4["RESEARCH_FINDINGS_TEMPLATE"]
+        R1 --> R2 --> R3 --> R4
+    end
+
+    Step1 --> Step2
+    subgraph Step2["Step 2: 需求发现"]
+        RQ1["Discover Requirements Prompt"]
+        RQ2["REQUIREMENTS_DOCUMENT_TEMPLATE"]
+        RQ1 --> RQ2
+    end
+
+    Step2 --> Step3
+    subgraph Step3["Step 3: 技术设计"]
+        D1["Design Service Prompt"]
+        D2["SERVICE_DESIGN_TEMPLATE"]
+        D1 --> D2
+    end
+
+    Step3 --> Step4
+    subgraph Step4["Step 4: 实施拆解"]
+        B1["Break Down Implementation Prompt"]
+        B2["FEATURE_IMPLEMENTATION_BREAKDOWN_TEMPLATE"]
+        B1 --> B2
+    end
+
+    Step4 --> Step5
+    subgraph Step5["Step 5: 逐片执行"]
+        E1["Run Slice Prompt"]
+        E2["Slice Boundary Auditor"]
+        E3["Delivery Slice Executor"]
+        E4["编码 → 测试 → 验证 → Commit"]
+        E1 --> E2 --> E3 --> E4
+    end
+
+    Step5 --> Done["交付完成 ✓"]
+
+    style Step1 fill:#e3f2fd,stroke:#1976D2
+    style Step2 fill:#e8f5e9,stroke:#388E3C
+    style Step3 fill:#fff3e0,stroke:#F57C00
+    style Step4 fill:#f3e5f5,stroke:#7B1FA2
+    style Step5 fill:#fce4ec,stroke:#C62828
+    style Done fill:#c8e6c9,stroke:#2E7D32

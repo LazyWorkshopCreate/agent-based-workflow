@@ -1,0 +1,21 @@
+flowchart LR
+    subgraph assets["四类资产"]
+        P["Prompts<br/>.github/prompts/<br/>一次性快速入口"]
+        SK["Skills<br/>.github/skills/<br/>多步骤工作流"]
+        AG["Agents<br/>.github/agents/<br/>专业子代理"]
+        T["Templates<br/>docs/templates/<br/>文档模板"]
+    end
+
+    U["用户"] -->|使用| P
+    U -->|使用| SK
+    SK -->|委派| AG
+    SK -->|引用| T
+    P -->|引用| T
+    P -->|加载| SK
+    AG -->|只读输出| SK
+
+    style P fill:#bbdefb,stroke:#1565C0
+    style SK fill:#c8e6c9,stroke:#2E7D32
+    style AG fill:#ffe0b2,stroke:#E65100
+    style T fill:#f3e5f5,stroke:#7B1FA2
+    style U fill:#fff9c4,stroke:#F9A825
