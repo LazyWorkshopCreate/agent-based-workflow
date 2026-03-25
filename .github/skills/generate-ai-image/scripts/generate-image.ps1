@@ -167,6 +167,115 @@ function Convert-ImageBytesToTargetFormat {
     }
 }
 
+function Get-ImageFormatForExtension {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$Extension
+    )
+
+    switch ($Extension.TrimStart('.').ToLower()) {
+        "png"  { return [System.Drawing.Imaging.ImageFormat]::Png }
+        "jpg"  { return [System.Drawing.Imaging.ImageFormat]::Jpeg }
+        "jpeg" { return [System.Drawing.Imaging.ImageFormat]::Jpeg }
+        "bmp"  { return [System.Drawing.Imaging.ImageFormat]::Bmp }
+        "gif"  { return [System.Drawing.Imaging.ImageFormat]::Gif }
+        default { return $null }
+    }
+}
+
+function Get-ExpectedDimensionsForStyle {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$Style
+    )
+
+    if ($Style -eq 'cover') {
+        return @{
+            Width = 1792
+            Height = 1024
+        }
+    }
+
+    return @{
+        Width = 1024
+        Height = 1024
+    }
+}
+
+function Ensure-ImageDimensions {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$OutputPath,
+
+        [Parameter(Mandatory = $true)]
+        [int]$ExpectedWidth,
+
+        [Parameter(Mandatory = $true)]
+        [int]$ExpectedHeight
+    )
+
+    Add-Type -AssemblyName System.Drawing
+
+    $resolvedPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputPath)
+    $extension = [System.IO.Path]::GetExtension($resolvedPath)
+    $imageFormat = Get-ImageFormatForExtension -Extension $extension
+    if (-not $imageFormat) {
+        throw "Cannot normalize image dimensions for unsupported extension: $extension"
+    }
+
+    $sourceImage = $null
+    $canvas = $null
+    $graphics = $null
+    $tempFile = [System.IO.Path]::GetTempFileName()
+    try {
+        $sourceImage = [System.Drawing.Image]::FromFile($resolvedPath)
+        if ($sourceImage.Width -eq $ExpectedWidth -and $sourceImage.Height -eq $ExpectedHeight) {
+            return
+        }
+
+        $backgroundColor = [System.Drawing.Color]::White
+        if ($sourceImage -is [System.Drawing.Bitmap]) {
+            $backgroundColor = ([System.Drawing.Bitmap]$sourceImage).GetPixel(0, 0)
+        }
+
+        $canvas = New-Object System.Drawing.Bitmap($ExpectedWidth, $ExpectedHeight)
+        $graphics = [System.Drawing.Graphics]::FromImage($canvas)
+        $graphics.Clear($backgroundColor)
+        $graphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+        $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
+        $graphics.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+        $graphics.CompositingQuality = [System.Drawing.Drawing2D.CompositingQuality]::HighQuality
+
+        $scale = [Math]::Min(
+            ([double]$ExpectedWidth / [double]$sourceImage.Width),
+            ([double]$ExpectedHeight / [double]$sourceImage.Height)
+        )
+        $drawWidth = [Math]::Max(1, [int][Math]::Round($sourceImage.Width * $scale))
+        $drawHeight = [Math]::Max(1, [int][Math]::Round($sourceImage.Height * $scale))
+        $offsetX = [int][Math]::Floor(($ExpectedWidth - $drawWidth) / 2)
+        $offsetY = [int][Math]::Floor(($ExpectedHeight - $drawHeight) / 2)
+
+        $graphics.DrawImage($sourceImage, $offsetX, $offsetY, $drawWidth, $drawHeight)
+
+        $canvas.Save($tempFile, $imageFormat)
+    }
+    finally {
+        if ($graphics) {
+            $graphics.Dispose()
+        }
+        if ($canvas) {
+            $canvas.Dispose()
+        }
+        if ($sourceImage) {
+            $sourceImage.Dispose()
+        }
+    }
+
+    [System.IO.File]::Copy($tempFile, $resolvedPath, $true)
+    Remove-Item $tempFile -Force
+    Write-Host "Normalized image dimensions to ${ExpectedWidth}x${ExpectedHeight}: $OutputPath"
+}
+
 function Save-ImageBytesMatchingExtension {
     param(
         [Parameter(Mandatory = $true)]
@@ -278,6 +387,7 @@ if ($outDir -and -not (Test-Path $outDir)) {
 
 # --- Determine image size ---
 $imageSize = if ($Style -eq "cover") { "1792x1024" } else { "1024x1024" }
+$expectedDimensions = Get-ExpectedDimensionsForStyle -Style $Style
 
 # --- Prepare headers and chat URL ---
 $headers = @{
@@ -444,6 +554,8 @@ if (-not (Test-Path $OutputFile)) {
     Write-Error "Output file was not created: $OutputFile"
     exit 1
 }
+
+Ensure-ImageDimensions -OutputPath $OutputFile -ExpectedWidth $expectedDimensions.Width -ExpectedHeight $expectedDimensions.Height
 
 $size = (Get-Item $OutputFile).Length
 if ($size -eq 0) {
