@@ -48,9 +48,15 @@ Use this guide to choose the right local skill or prompt. See [skills/README.md]
    - Use `using-git-worktrees`.
 4. Is the next step a code-focused feature or bugfix with a practical automated harness or failing-first verification asset?
    - Use `test-driven-development`.
-5. Is the main ask to evaluate review comments before making changes?
+5. Does the task need a Mermaid diagram rendered as a standalone PNG or SVG image?
+   - Use `generate-mermaid-flowchart`.
+   - If the target platform natively renders Mermaid (e.g., GitHub markdown), use inline Mermaid code blocks instead.
+6. Does the task need an AI-generated cover image, illustration, or visual beyond what technical diagrams can produce?
+   - Use `generate-ai-image`.
+   - Requires `.env` file at repository root with `openrouter_url` and `openrouter_key`.
+7. Is the main ask to evaluate review comments before making changes?
    - Use the `Process Review Feedback` prompt.
-6. Is the main ask to prepare a concise review packet after changes are implemented?
+8. Is the main ask to prepare a concise review packet after changes are implemented?
    - Use the `Request Code Review` prompt.
 
 ## Selection Notes

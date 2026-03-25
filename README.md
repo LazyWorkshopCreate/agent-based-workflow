@@ -54,6 +54,22 @@ Work progresses through 12 stages. Each stage has a primary skill, prompts for q
 | 11. Review | Prepare or process reviews | — | `Request Review` / `Process Feedback` |
 | 12. Maintain Docs | Rename, move, archive | `document-lifecycle-workflow` | `Maintain Docs` |
 
+### Cross-Cutting Capabilities
+
+| Capability | Skill | Purpose |
+| --- | --- | --- |
+| Systematic Debugging | `systematic-debugging` | Root-cause-first debugging for failures |
+| Test-Driven Development | `test-driven-development` | Test-first feature or bugfix work |
+| Parallel Agent Dispatch | `dispatching-parallel-agents` | Coordinate independent parallel tasks |
+| Isolated Workspace | `using-git-worktrees` | Git worktree setup for isolated execution |
+
+### Visual Asset Generation
+
+| Capability | Skill | Purpose |
+| --- | --- | --- |
+| Mermaid Diagram Rendering | `generate-mermaid-flowchart` | Render Mermaid diagrams to PNG/SVG via local `mmdc` CLI |
+| AI Image Generation | `generate-ai-image` | Generate cover images and illustrations via OpenRouter API (two-step: prompt optimization → image generation) |
+
 ## Asset Types
 
 | Asset | Location | Purpose |

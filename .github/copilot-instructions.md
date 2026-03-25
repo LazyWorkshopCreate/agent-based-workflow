@@ -257,6 +257,28 @@ These capabilities layer on top of any primary stage when their trigger conditio
 
 ---
 
+## Visual Asset Generation
+
+These skills produce visual assets (diagrams and images) for documentation, articles, and presentations.
+
+### Mermaid Diagram Rendering
+
+- **Skill:** `generate-mermaid-flowchart`
+- **Trigger:** A document, article, or presentation needs a flowchart, sequence diagram, class diagram, or other Mermaid-supported diagram rendered as a standalone PNG or SVG image.
+- **Method:** Write Mermaid syntax to `.mmd` file → render via local `mmdc` CLI → insert image reference into target document.
+- **Prerequisite:** `@mermaid-js/mermaid-cli` installed (`npm install -g @mermaid-js/mermaid-cli`).
+- **Note:** If the target platform natively renders Mermaid (e.g., GitHub markdown), prefer inline Mermaid code blocks instead.
+
+### AI Image Generation
+
+- **Skill:** `generate-ai-image`
+- **Trigger:** A document or article needs a polished cover image, illustration, or visual that goes beyond what technical diagrams can produce.
+- **Method:** The calling agent crafts the complete image generation prompt, then calls the generation script to produce the final image. Optional LLM prompt optimization is available via `-OptimizePrompt` / `--optimize-prompt` when explicitly requested.
+- **Prerequisite:** `.env` file at repository root with `openrouter_url` and `openrouter_key`.
+- **Styles:** `cover` (landscape 1792×1024 for WeChat article covers) or `illustration` (square 1024×1024 for inline images).
+
+---
+
 ## Subagent Reference
 
 All agents under `.github/agents/` are parent-coordinated. They are never direct user-facing starting points.
@@ -318,8 +340,10 @@ When the right entry point is unclear, use `.github/workflow-decision-tree.md`. 
 15. **Independent parallel tasks?** → `dispatching-parallel-agents`
 16. **Need isolated workspace?** → `using-git-worktrees`
 17. **Code-focused bugfix with test harness?** → `test-driven-development`
-18. **Review feedback to process?** → `Process Review Feedback`
-19. **Ready for review handoff?** → `Request Code Review`
+18. **Need a Mermaid diagram rendered as PNG/SVG?** → `generate-mermaid-flowchart`
+19. **Need an AI-generated cover image or illustration?** → `generate-ai-image`
+20. **Review feedback to process?** → `Process Review Feedback`
+21. **Ready for review handoff?** → `Request Code Review`
 
 ---
 

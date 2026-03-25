@@ -61,6 +61,22 @@ CLAUDE.md                           # Claude Code 使用的仓库静态事实
 | 11. Review | 发起评审或处理评审反馈 | - | `Request Code Review` / `Process Review Feedback` |
 | 12. Maintain Docs | 文档重命名、归档、清理引用 | `document-lifecycle-workflow` | `Maintain Docs` |
 
+### 跨阶段工程能力
+
+| 能力 | 对应 Skill | 用途 |
+| --- | --- | --- |
+| 系统性调试 | `systematic-debugging` | 根因优先的调试方法 |
+| 测试驱动开发 | `test-driven-development` | 先写测试再写代码 |
+| 并行代理调度 | `dispatching-parallel-agents` | 协调互不依赖的并行任务 |
+| 隔离工作区 | `using-git-worktrees` | 通过 Git worktree 隔离执行环境 |
+
+### 可视化资产生成
+
+| 能力 | 对应 Skill | 用途 |
+| --- | --- | --- |
+| Mermaid 图表渲染 | `generate-mermaid-flowchart` | 使用本地 `mmdc` CLI 将 Mermaid 语法渲染为 PNG/SVG |
+| AI 图片生成 | `generate-ai-image` | 通过 OpenRouter API 生成封面图和插图（两步流程：提示词优化 → 图片生成） |
+
 ## 四类资产
 
 | 资产类型 | 位置 | 用途 |

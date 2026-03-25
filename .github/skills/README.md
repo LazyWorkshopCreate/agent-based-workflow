@@ -28,6 +28,8 @@ Reusable multi-step workflows for the staged delivery lifecycle.
 | Dispatching Parallel Agents | `dispatching-parallel-agents` | Coordinate independent parallel tasks |
 | Using Git Worktrees | `using-git-worktrees` | Isolated workspace setup |
 | Test-Driven Development | `test-driven-development` | Test-first feature or bugfix work |
+| Generate Mermaid Flowchart | `generate-mermaid-flowchart` | Render Mermaid diagrams to PNG/SVG via local mmdc CLI |
+| Generate AI Image | `generate-ai-image` | Generate cover images and illustrations via OpenRouter API (two-step: prompt optimization → image generation) |
 
 ## Choosing Between Prompts And Skills
 
