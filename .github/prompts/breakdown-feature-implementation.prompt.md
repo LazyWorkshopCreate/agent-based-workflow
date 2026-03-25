@@ -10,7 +10,7 @@ Break one capability or service scope into executable implementation slices.
 Requirements:
 
 - Read [workspace instructions](../copilot-instructions.md).
-- Read [breakdown feature implementation](../skills/breakdown-feature-implementation/SKILL.md).
+- Read [feature breakdown module](../skills/planning-workflow/modules/feature-breakdown.md).
 - Use [Plan Implementation](./plan-service-implementation.prompt.md) first if the work is still only defined at phase or tranche level and the slice boundaries do not exist yet.
 - Read the relevant clarified requirement, service design, API contract, plan, and status documents first.
 - Map the work to actual repository targets and affected `docs/` files.

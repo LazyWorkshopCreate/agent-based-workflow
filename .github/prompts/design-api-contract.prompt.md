@@ -10,7 +10,7 @@ Design or revise one API endpoint or service contract.
 Requirements:
 
 - Read [workspace instructions](../copilot-instructions.md).
-- Read [api contract workflow](../skills/api-contract-workflow/SKILL.md).
+- Read [api contract module](../skills/design-workflow/modules/api-contract.md).
 - Read the target service design file under `docs/design/` and relevant plan or status documents.
 - For a focused revision to one existing design file or standalone contract spec, keep the invoking agent as coordinator and delegate the drafting pass to the `Design Delta Drafter` custom agent when that asset is available.
 - Collect evidence from `docs/reference/` and project source code before fixing the request or response shape.

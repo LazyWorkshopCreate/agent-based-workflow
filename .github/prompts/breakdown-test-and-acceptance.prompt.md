@@ -10,7 +10,7 @@ Break down test and acceptance coverage for one project scope.
 Requirements:
 
 - Read [workspace instructions](../copilot-instructions.md).
-- Read [breakdown test workflow](../skills/breakdown-test/SKILL.md).
+- Read [test breakdown module](../skills/planning-workflow/modules/test-breakdown.md).
 - Read the relevant live design, plan, and status documents first.
 - Identify the highest-risk axes: tenant isolation, authorization, validation, error behavior, transaction behavior, gateway propagation, and critical output fields.
 - Produce a standalone test breakdown only when the shared decision rule with [Break Down Implementation](./breakdown-feature-implementation.prompt.md) says tenant isolation risk is high, cross-service verification is required, or the scope needs more than about 10 distinct verification scenarios.

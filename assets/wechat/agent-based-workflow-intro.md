@@ -56,11 +56,11 @@
 | 3. Clarify | 澄清边界、归属、验收 | `requirements-clarification-workflow` | `Clarify Scope` |
 | 4. Evidence | 建立证据映射 | `trace-evidence-workflow` | `Trace Evidence` |
 | 5. Spike | 技术选型 / 可行性验证 | `create-technical-spike` | `Research Spike` |
-| 6. Design | 技术设计 / API 契约 | `technical-design-workflow` | `Draft Design` |
+| 6. Design | 技术设计 / API 契约 | `technical-design-workflow` | `Draft Technical Design` |
 | 7. Plan | 制定阶段或分批计划 | — | `Plan Implementation` |
 | 8. Break Down | 拆解为交付切片 | `breakdown-feature-implementation` | `Break Down Implementation` |
 | 9. Verify Plan | 规划验证覆盖 | `breakdown-test` | `Break Down Verification` |
-| 10. Execute | 编码、验证、提交 | `implementation-execution-workflow` | `Run Slice` / `Run Plan` |
+| 10. Execute | 编码、验证、提交 | `implementation-execution-workflow` | `Run Slice` / `Run Plan` / `Run E2E Acceptance` |
 | 11. Review | 评审 / 处理评审反馈 | — | `Request Code Review` |
 | 12. Maintain | 文档维护 | `document-lifecycle-workflow` | `Maintain Docs` |
 
@@ -254,6 +254,7 @@ Copilot 加载 `topic-research-workflow` Skill，按阶段执行：
 计划有了要拆切片？              → breakdown-feature-implementation
 需要独立的验证计划？            → breakdown-test
 有切片等着执行？                → Run Slice / Run Plan
+需要完整 E2E 测试和验收？        → Run E2E Acceptance
 文档需要维护？                  → document-lifecycle-workflow
 测试挂了，原因不明？            → systematic-debugging
 互不依赖的任务要并行？          → dispatching-parallel-agents
@@ -289,9 +290,10 @@ docs/design/my-service.md  ← 用 SERVICE_DESIGN_TEMPLATE.md
 
 - `Conduct Research` — 启动调研
 - `Clarify Scope` — 澄清需求
-- `Draft Design` — 开始设计
+- `Draft Technical Design` — 开始设计
 - `Break Down Implementation` — 拆解切片
 - `Run Slice` — 执行一个切片
+- `Run E2E Acceptance` — 运行完整 E2E 测试并自动验收
 
 ---
 

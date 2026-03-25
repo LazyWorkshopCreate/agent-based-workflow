@@ -1,10 +1,3 @@
----
-name: test-driven-development
-description: 'Use when a feature or bugfix changes code behavior and an automated test harness is available (TDD, test first, failing test, bugfix, regression proof).'
-argument-hint: 'Target for test-first, e.g.: routing fix, validation helper change, query regression'
-user-invocable: true
----
-
 # Test-Driven Development
 
 ## When to Use
@@ -32,8 +25,3 @@ user-invocable: true
 
 - Report the failing-first asset, the failing signal, the minimal code change, and the final passing evidence.
 - When TDD is not practical, say why and make the fallback verification path explicit.
-
-## References
-
-- [breakdown test](../breakdown-test/SKILL.md)
-- [implementation execution workflow](../implementation-execution-workflow/SKILL.md)

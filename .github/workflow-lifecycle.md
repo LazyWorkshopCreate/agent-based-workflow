@@ -15,7 +15,7 @@ Decision records (`DECISION_RECORD_TEMPLATE.md`) can be produced at any stage wh
 
 **Trigger:** The starting point is a broad topic, technology, domain, or external system rather than a specific feature request. Structured investigation is needed before requirements can be defined.
 
-- **Skill:** `topic-research-workflow`
+- **Skill:** `discovery-workflow` (module: `research`)
 - **Prompt:** `Conduct Research` (`conduct-research.prompt.md`)
 - **Templates:** `RESEARCH_FINDINGS_TEMPLATE.md`, `ANALYSIS_DOCUMENT_TEMPLATE.md`
 - **Subagent:** `Evidence Scout` — use when research scope includes examining existing project evidence.
@@ -27,7 +27,7 @@ Decision records (`DECISION_RECORD_TEMPLATE.md`) can be produced at any stage wh
 
 **Trigger:** Research findings or a topic description need to be converted into concrete, actionable requirements before design can begin.
 
-- **Skill:** `requirements-discovery-workflow`
+- **Skill:** `discovery-workflow` (module: `requirements`)
 - **Prompt:** `Discover Requirements` (`discover-requirements.prompt.md`)
 - **Template:** `REQUIREMENTS_DOCUMENT_TEMPLATE.md`
 - **Outcome:** Requirements document with functional requirements, non-functional requirements, acceptance criteria, and ownership boundaries.
@@ -38,7 +38,7 @@ Decision records (`DECISION_RECORD_TEMPLATE.md`) can be produced at any stage wh
 
 **Trigger:** Request describes a capability but scope, ownership, or acceptance is ambiguous.
 
-- **Skill:** `requirements-clarification-workflow`
+- **Skill:** `discovery-workflow` (module: `clarification`)
 - **Prompt:** `Clarify Scope` (`clarify-requirement-scope.prompt.md`)
 - **Template:** `REQUIREMENT_CLARIFICATION_TEMPLATE.md`
 - **Outcome:** Explicit scope boundary, owning service, acceptance signals, or a `blocked` record.
@@ -48,7 +48,7 @@ Decision records (`DECISION_RECORD_TEMPLATE.md`) can be produced at any stage wh
 
 **Trigger:** A service, feature, or design decision needs an explicit evidence map before design can proceed.
 
-- **Skill:** `trace-evidence-workflow`
+- **Skill:** `discovery-workflow` (module: `evidence`)
 - **Prompt:** `Trace Evidence` (`trace-domain-evidence.prompt.md`)
 - **Template:** `EVIDENCE_TRACEABILITY_TEMPLATE.md`
 - **Subagent:** `Evidence Scout` — use for the first-pass read-only evidence sweep when scope is exactly one service, feature family, or design question.
@@ -58,7 +58,7 @@ Decision records (`DECISION_RECORD_TEMPLATE.md`) can be produced at any stage wh
 
 **Trigger:** A technical option or feasibility question blocks design or implementation.
 
-- **Skill:** `create-technical-spike`
+- **Skill:** `discovery-workflow` (module: `spike`)
 - **Prompt:** `Research Spike` (`create-technical-spike.prompt.md`)
 - **Template:** `TECHNICAL_SPIKE_TEMPLATE.md`
 - **Outcome:** Spike note with options, evidence comparison, recommendation, and follow-up.
@@ -67,11 +67,11 @@ Decision records (`DECISION_RECORD_TEMPLATE.md`) can be produced at any stage wh
 
 **Trigger:** Requirements are defined, scope is clarified, and the next step is a concrete design document.
 
-- **Skill:** `technical-design-workflow` (platform, infrastructure, shared, or cross-service design)
-- **Skill:** `service-delivery-workflow` (advancing one service from evidence into design closure and coding readiness)
-- **Skill:** `api-contract-workflow` (one API endpoint or service contract)
+- **Skill:** `design-workflow` (module: `technical-design`) — platform, infrastructure, shared, or cross-service design
+- **Skill:** `design-workflow` (module: `service-delivery`) — advancing one service from evidence into design closure and coding readiness
+- **Skill:** `design-workflow` (module: `api-contract`) — one API endpoint or service contract
 - **Prompts:**
-  - `Draft Design` (`draft-technical-design.prompt.md`) — platform, infrastructure, shared, or cross-service design
+  - `Draft Technical Design` (`draft-technical-design.prompt.md`) — platform, infrastructure, shared, or cross-service design
   - `Design Service` (`design-service.prompt.md`) — exactly one backend service
   - `Design API Contract` (`design-api-contract.prompt.md`) — one API endpoint or contract
 - **Templates:** `TECHNICAL_DESIGN_TEMPLATE.md`, `SERVICE_DESIGN_TEMPLATE.md`, `API_CONTRACT_TEMPLATE.md`
@@ -92,7 +92,7 @@ Decision records (`DECISION_RECORD_TEMPLATE.md`) can be produced at any stage wh
 
 **Trigger:** Plan exists, work needs executable delivery slices.
 
-- **Skill:** `breakdown-feature-implementation`
+- **Skill:** `planning-workflow` (module: `feature-breakdown`)
 - **Prompt:** `Break Down Implementation` (`breakdown-feature-implementation.prompt.md`)
 - **Templates:** `FEATURE_IMPLEMENTATION_BREAKDOWN_TEMPLATE.md`, `STAGE_DELIVERY_TASK_LIST_TEMPLATE.md`
 - **Outcome:** Slice index with prerequisites, verification actions, pass signals, and done criteria.
@@ -101,7 +101,7 @@ Decision records (`DECISION_RECORD_TEMPLATE.md`) can be produced at any stage wh
 
 **Trigger:** Verification risk is high — tenant isolation, cross-service flows, or 10+ distinct scenarios.
 
-- **Skill:** `breakdown-test`
+- **Skill:** `planning-workflow` (module: `test-breakdown`)
 - **Prompt:** `Break Down Verification` (`breakdown-test-and-acceptance.prompt.md`)
 - **Template:** `TEST_BREAKDOWN_TEMPLATE.md`
 - **Outcome:** Layered verification checklist. By default, keep verification inside the implementation breakdown; split into a standalone test plan only when the trigger conditions above are met.
@@ -110,7 +110,7 @@ Decision records (`DECISION_RECORD_TEMPLATE.md`) can be produced at any stage wh
 
 **Trigger:** Approved slices or a full approved plan are ready to code.
 
-- **Skill:** `implementation-execution-workflow` (single-slice or plan mode)
+- **Skill:** `execution-workflow` (module: `implementation`)
 - **Prompts:**
   - `Run Slice` (`run-slice.prompt.md`) — exactly one approved delivery slice
   - `Run Plan` (`run-plan.prompt.md`) — full approved multi-slice plan with worktree setup, per-slice logging, and merge-back
@@ -120,9 +120,10 @@ Decision records (`DECISION_RECORD_TEMPLATE.md`) can be produced at any stage wh
   - `Verification Gate Runner` — separate bounded verification or final acceptance pass.
 - **Execution rules:**
   - One active slice at a time. One completed slice per commit.
-  - Prefer worktree-first execution for full-plan runs (`using-git-worktrees`).
-  - If verification fails, switch to `systematic-debugging` before making more changes.
-  - If a slice changes code behavior and a practical harness exists, prefer `test-driven-development` inside the slice.
+  - Prefer worktree-first execution for full-plan runs — use `execution-workflow` (module: `worktrees`).
+  - If verification fails, switch to `execution-workflow` (module: `debugging`) before making more changes.
+  - If a slice changes code behavior and a practical harness exists, prefer `execution-workflow` (module: `tdd`) inside the slice.
+  - For plan-level or tranche-level acceptance, use `execution-workflow` (module: `e2e-acceptance`) or the `Run E2E Acceptance` prompt.
 
 ### Stage 11 — Review
 
@@ -150,27 +151,35 @@ These capabilities layer on top of any primary stage when their trigger conditio
 
 ### Systematic Debugging
 
-- **Skill:** `systematic-debugging`
+- **Skill:** `execution-workflow` (module: `debugging`)
 - **Trigger:** Test, build, probe, or runtime path fails and root cause is unknown.
 - **Method:** Reproduce → narrow the failing boundary → collect evidence at that boundary → form one hypothesis → test with smallest change → confirm root cause → fix → verify.
 
 ### Test-Driven Development
 
-- **Skill:** `test-driven-development`
+- **Skill:** `execution-workflow` (module: `tdd`)
 - **Trigger:** A code-focused feature or bugfix changes behavior and a practical automated harness exists.
 - **Method:** Write narrowest failing test → confirm it fails for the right reason → implement smallest code change → rerun → refactor only after green.
 
 ### Parallel Agent Dispatch
 
-- **Skill:** `dispatching-parallel-agents`
+- **Skill:** `execution-workflow` (module: `parallel-agents`)
 - **Trigger:** 2+ independent tasks that do not share files, branch state, or ordered slice dependencies.
 - **Rule:** Do not parallelize ordered slice execution inside one plan. Only parallelize independent support work.
 
 ### Isolated Workspace Setup
 
-- **Skill:** `using-git-worktrees`
+- **Skill:** `execution-workflow` (module: `worktrees`)
 - **Trigger:** A slice or plan should run without disturbing the current workspace state.
 - **Convention:** Prefer sibling worktree at `<repo-parent>/.worktrees/<plan-id>`. Use this skill before improvising path conventions.
+
+### E2E Testing and Acceptance
+
+- **Skill:** `execution-workflow` (module: `e2e-acceptance`)
+- **Prompt:** `Run E2E Acceptance` (`run-e2e-acceptance.prompt.md`)
+- **Trigger:** Full E2E, integration, or acceptance test suites need to be run with automated failure triage and acceptance gating.
+- **Method:** Discover test infrastructure → validate environment → execute test suites in layer order → analyze and triage failures → auto-remediate fixable issues → produce acceptance decision.
+- **Subagent:** `Verification Gate Runner` — use for individual layer execution when timeout-safe bounded execution is needed.
 
 ---
 
@@ -202,11 +211,11 @@ All agents under `.github/agents/` are parent-coordinated. They are never direct
 
 | Agent | Delegated By | Role |
 | --- | --- | --- |
-| `Evidence Scout` | `trace-evidence-workflow`, design skills | Read-only evidence sweep for one service, feature, or design question |
-| `Design Delta Drafter` | `technical-design-workflow` | Focused revision to exactly one existing design or contract document |
-| `Slice Boundary Auditor` | `implementation-execution-workflow` | Audit one slice for missing prerequisites, scope creep, or verification gaps before execution |
-| `Delivery Slice Executor` | `implementation-execution-workflow` | Execute one approved slice: implement, verify, log, and commit |
-| `Verification Gate Runner` | `implementation-execution-workflow` | Run the narrowest bounded verification chain without editing code |
+| `Evidence Scout` | `discovery-workflow` (`evidence.md`), design skills | Read-only evidence sweep for one service, feature, or design question |
+| `Design Delta Drafter` | `design-workflow` (`technical-design.md`) | Focused revision to exactly one existing design or contract document |
+| `Slice Boundary Auditor` | `execution-workflow` (`implementation.md`) | Audit one slice for missing prerequisites, scope creep, or verification gaps before execution |
+| `Delivery Slice Executor` | `execution-workflow` (`implementation.md`) | Execute one approved slice: implement, verify, log, and commit |
+| `Verification Gate Runner` | `execution-workflow` (`implementation.md`) | Run the narrowest bounded verification chain without editing code |
 | `Document Ref Cleanup Executor` | `document-lifecycle-workflow` | Update stale references after a rename, move, or archive action |
 
 ---

@@ -10,7 +10,7 @@ Conduct structured research on a topic, technology, domain, or external system a
 Requirements:
 
 - Read [workspace instructions](../copilot-instructions.md).
-- Read [topic research workflow](../skills/topic-research-workflow/SKILL.md).
+- Read [topic research module](../skills/discovery-workflow/modules/research.md).
 - Define the research boundary and expected depth before beginning investigation.
 - Review existing project context under `docs/design/`, `docs/plans/`, `docs/decisions/`, `docs/status/`, and `docs/reference/`.
 - When the research scope includes existing project evidence, delegate a first-pass evidence sweep to the `Evidence Scout` custom agent when that asset is available.

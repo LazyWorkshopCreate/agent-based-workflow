@@ -1,10 +1,3 @@
----
-name: breakdown-test
-description: 'Use when strengthening test and acceptance coverage (test breakdown, acceptance, integration test, verification planning).'
-argument-hint: 'Target to break down tests for, e.g.: user queries, inventory write workflows, gateway enforcement'
-user-invocable: true
----
-
 # Breakdown Test
 
 ## When to Use
@@ -18,7 +11,7 @@ user-invocable: true
 1. Define the scope under test: one service, one endpoint family, one delivery tranche, or one runtime path.
 2. Read the relevant live design, plan, and status documents first.
 3. Identify the high-risk axes: authorization, validation, error behavior, transaction boundaries, and data projection correctness.
-4. Use the same standalone-verification decision rule as `breakdown-feature-implementation`: create a standalone test breakdown only when isolation risk is high, cross-service or gateway verification is required, or the scope needs more than about 10 distinct verification scenarios.
+4. Use the same standalone-verification decision rule as `feature-breakdown.md`: create a standalone test breakdown only when isolation risk is high, cross-service or gateway verification is required, or the scope needs more than about 10 distinct verification scenarios.
 5. If an implementation breakdown already exists and the rule above does not justify a standalone test artifact, update that existing breakdown instead of creating a second planning document.
 6. Break coverage into layers: unit or component checks, integration checks, end-to-end or gateway checks, and manual acceptance items.
 7. For each layer, specify the target behavior, setup needs, and passing signal.

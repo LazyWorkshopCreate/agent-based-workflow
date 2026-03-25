@@ -16,7 +16,7 @@ One-shot slash-command entry points for the staged delivery lifecycle.
 
 | Prompt | File | Use For |
 | --- | --- | --- |
-| Draft Design | `draft-technical-design.prompt.md` | Platform, infrastructure, shared, or cross-service design |
+| Draft Technical Design | `draft-technical-design.prompt.md` | Platform, infrastructure, shared, or cross-service design |
 | Design Service | `design-service.prompt.md` | Exactly one backend service design |
 | Design API Contract | `design-api-contract.prompt.md` | One API endpoint or contract |
 
@@ -34,6 +34,7 @@ One-shot slash-command entry points for the staged delivery lifecycle.
 | --- | --- | --- |
 | Run Plan | `run-plan.prompt.md` | Full approved multi-slice plan execution with worktree setup |
 | Run Slice | `run-slice.prompt.md` | Exactly one approved delivery slice execution |
+| Run E2E Acceptance | `run-e2e-acceptance.prompt.md` | Full E2E test suite execution with automated triage and acceptance gating |
 
 ## Review And Handoff
 
@@ -57,13 +58,14 @@ One-shot slash-command entry points for the staged delivery lifecycle.
 | Clarify Scope | Evidence Scout (via trace-evidence-workflow) |
 | Research Spike | (none by default) |
 | Trace Evidence | Evidence Scout |
-| Draft Design | Design Delta Drafter, Evidence Scout |
+| Draft Technical Design | Design Delta Drafter, Evidence Scout |
 | Design Service | Design Delta Drafter, Evidence Scout |
 | Design API Contract | Design Delta Drafter, Evidence Scout |
 | Plan Implementation | (none by default) |
 | Break Down Implementation | (none by default) |
 | Run Plan | Slice Boundary Auditor, Delivery Slice Executor, Verification Gate Runner |
 | Run Slice | Slice Boundary Auditor, Delivery Slice Executor, Verification Gate Runner |
+| Run E2E Acceptance | Verification Gate Runner |
 | Break Down Verification | (none by default) |
 | Request Code Review | (none by default) |
 | Process Review Feedback | (none by default) |

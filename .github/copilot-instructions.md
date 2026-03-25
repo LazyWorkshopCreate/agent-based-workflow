@@ -78,7 +78,7 @@ This repository follows a **12-stage** staged delivery lifecycle. Full stage det
 
 **Stages:** Research (1) → Discover Requirements (2) → Clarify Scope (3) → Gather Evidence (4) → Technical Spike (5) → Design (6) → Plan Delivery (7) → Break Down Slices (8) → Plan Verification (9) → Execute (10) → Review (11) → Document Maintenance (12).
 
-**Cross-cutting:** Systematic Debugging · Test-Driven Development · Parallel Agent Dispatch · Isolated Workspace (`using-git-worktrees`) · Mermaid Diagrams · AI Image Generation.
+**Cross-cutting:** Systematic Debugging · Test-Driven Development · Parallel Agent Dispatch · Isolated Workspace (worktrees) · Mermaid Diagrams · AI Image Generation.
 
 **Subagents** (parent-coordinated, never user-facing): Evidence Scout · Design Delta Drafter · Slice Boundary Auditor · Delivery Slice Executor · Verification Gate Runner · Document Ref Cleanup Executor.
 
@@ -90,27 +90,28 @@ This repository follows a **12-stage** staged delivery lifecycle. Full stage det
 
 When the right entry point is unclear, use `.github/workflow-decision-tree.md`. The abbreviated decision logic:
 
-1. **Broad topic needing investigation?** → `topic-research-workflow` / `Conduct Research`
-2. **Research findings need requirements definition?** → `requirements-discovery-workflow` / `Discover Requirements`
-3. **Ambiguous scope?** → `requirements-clarification-workflow` / `Clarify Scope`
-4. **Need evidence map?** → `trace-evidence-workflow` / `Trace Evidence`
-5. **Technical uncertainty?** → `create-technical-spike` / `Research Spike`
-6. **Service needs full lifecycle advancement?** → `service-delivery-workflow`
-7. **Need design draft?** → `technical-design-workflow` / `Draft Design` / `Design Service` / `Design API Contract`
+1. **Broad topic needing investigation?** → `discovery-workflow` (module: `research`) / `Conduct Research`
+2. **Research findings need requirements definition?** → `discovery-workflow` (module: `requirements`) / `Discover Requirements`
+3. **Ambiguous scope?** → `discovery-workflow` (module: `clarification`) / `Clarify Scope`
+4. **Need evidence map?** → `discovery-workflow` (module: `evidence`) / `Trace Evidence`
+5. **Technical uncertainty?** → `discovery-workflow` (module: `spike`) / `Research Spike`
+6. **Service needs full lifecycle advancement?** → `design-workflow` (module: `service-delivery`)
+7. **Need design draft?** → `design-workflow` (module: `technical-design` or `api-contract`) / `Draft Technical Design` / `Design Service` / `Design API Contract`
 8. **Design stable, need delivery plan?** → `Plan Implementation`
-9. **Plan exists, need slices?** → `breakdown-feature-implementation` / `Break Down Implementation`
-10. **Need standalone verification planning?** → `breakdown-test` / `Break Down Verification`
-11. **Approved plan, need coordinated execution?** → `implementation-execution-workflow` / `Run Plan`
-12. **One approved slice, ready to code?** → `implementation-execution-workflow` / `Run Slice`
-13. **Document maintenance only?** → `document-lifecycle-workflow` / `Maintain Docs`
-14. **Failing test or unexpected behavior?** → `systematic-debugging`
-15. **Independent parallel tasks?** → `dispatching-parallel-agents`
-16. **Need isolated workspace?** → `using-git-worktrees`
-17. **Code-focused bugfix with test harness?** → `test-driven-development`
-18. **Need a Mermaid diagram rendered as PNG/SVG?** → `generate-mermaid-flowchart`
-19. **Need an AI-generated cover image or illustration?** → `generate-ai-image`
-20. **Review feedback to process?** → `Process Review Feedback`
-21. **Ready for review handoff?** → `Request Code Review`
+9. **Plan exists, need slices?** → `planning-workflow` (module: `feature-breakdown`) / `Break Down Implementation`
+10. **Need standalone verification planning?** → `planning-workflow` (module: `test-breakdown`) / `Break Down Verification`
+11. **Approved plan, need coordinated execution?** → `execution-workflow` (module: `implementation`) / `Run Plan`
+12. **One approved slice, ready to code?** → `execution-workflow` (module: `implementation`) / `Run Slice`
+13. **Need full E2E or acceptance test run with triage?** → `execution-workflow` (module: `e2e-acceptance`) / `Run E2E Acceptance`
+14. **Document maintenance only?** → `document-lifecycle-workflow` / `Maintain Docs`
+15. **Failing test or unexpected behavior?** → `execution-workflow` (module: `debugging`)
+16. **Independent parallel tasks?** → `execution-workflow` (module: `parallel-agents`)
+17. **Need isolated workspace?** → `execution-workflow` (module: `worktrees`)
+18. **Code-focused bugfix with test harness?** → `execution-workflow` (module: `tdd`)
+19. **Need a Mermaid diagram rendered as PNG/SVG?** → `generate-mermaid-flowchart`
+20. **Need an AI-generated cover image or illustration?** → `generate-ai-image`
+21. **Review feedback to process?** → `Process Review Feedback`
+22. **Ready for review handoff?** → `Request Code Review`
 
 ---
 

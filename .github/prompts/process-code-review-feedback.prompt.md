@@ -18,7 +18,7 @@ Requirements:
 - Do not use performative agreement. Respond with technical acknowledgment, direct action, or a reasoned push-back.
 - Treat external reviewer feedback as suggestions to evaluate, not assumptions to obey blindly.
 - If the user explicitly asked for implementation as part of the review response, apply accepted fixes one item at a time and keep verification evidence fresh.
-- If an accepted fix exposes unexpected behavior or a failing verification path, switch to [systematic-debugging](../skills/systematic-debugging/SKILL.md) before making additional speculative edits.
+- If an accepted fix exposes unexpected behavior or a failing verification path, switch to [debugging module](../skills/execution-workflow/modules/debugging.md) before making additional speculative edits.
 - If the feedback implies a wider design or evidence gap, say so explicitly and point to the correct active document rather than hiding the issue in code.
 
 Expected output:

@@ -1,11 +1,4 @@
----
-name: topic-research-workflow
-description: 'Use when structured research on a topic, technology, or domain is needed before requirements or design (research, investigation, topic research, technology evaluation, domain analysis, findings report).'
-argument-hint: 'Topic to research, e.g.: authentication patterns, event-driven architecture, payment gateway options, competitor feature analysis'
-user-invocable: true
----
-
-# Topic Research Workflow
+# Topic Research
 
 ## When to Use
 
@@ -16,14 +9,14 @@ user-invocable: true
 
 ## When Not to Use
 
-- A specific feature request already exists but is ambiguous — use `requirements-clarification-workflow`
-- The question is one narrow technical decision with clear candidate options — use `create-technical-spike`
-- The main need is mapping existing project evidence — use `trace-evidence-workflow`
+- A specific feature request already exists but is ambiguous — use `clarification.md`
+- The question is one narrow technical decision with clear candidate options — use `spike.md`
+- The main need is mapping existing project evidence — use `evidence.md`
 - Design scope is already settled and the next step is implementation planning
 
 ## Delegation Defaults
 
-- When the research scope includes examining existing project evidence, delegate that portion to the [Evidence Scout](../../agents/evidence-scout.agent.md) subagent rather than mixing evidence mapping into the research narrative.
+- When the research scope includes examining existing project evidence, delegate that portion to the [Evidence Scout](../../../agents/evidence-scout.agent.md) subagent rather than mixing evidence mapping into the research narrative.
 - Keep the parent skill responsible for synthesizing external and internal findings into the final research document.
 
 ## Procedure
@@ -31,7 +24,7 @@ user-invocable: true
 1. Define the research question or topic in one clear statement. Agree on the research boundary and expected depth before beginning investigation.
 2. Identify what the research is meant to unblock: requirements discovery, design decision, technology selection, or domain understanding.
 3. Review existing project context first: read relevant files under `docs/design/`, `docs/plans/`, `docs/decisions/`, `docs/status/`, and `docs/reference/` to understand what is already known.
-4. When the research scope includes existing project evidence, delegate a first-pass evidence sweep to the [Evidence Scout](../../agents/evidence-scout.agent.md) subagent.
+4. When the research scope includes existing project evidence, delegate a first-pass evidence sweep to the [Evidence Scout](../../../agents/evidence-scout.agent.md) subagent.
 5. Conduct the investigation systematically:
    - For technology evaluations: capabilities, constraints, maturity, ecosystem, licensing, and integration fit.
    - For domain analysis: key concepts, boundaries, workflows, actors, and data flows.
@@ -50,4 +43,4 @@ user-invocable: true
 - Place research findings as date-scoped documents under `docs/plans/` while they remain active.
 - Place analysis documents as date-scoped documents under `docs/plans/` using the pattern `YYYYMMDD_analysis-<subject-slug>.md`.
 - End by stating one of three outcomes explicitly: `requirements-ready` (findings support requirements discovery), `design-ready` (findings support direct design work), or `needs-further-research` (narrower follow-up research is required).
-- When findings directly support requirements discovery, recommend using `requirements-discovery-workflow` as the next step.
+- When findings directly support requirements discovery, recommend using `requirements.md` as the next step.

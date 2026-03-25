@@ -53,11 +53,11 @@ CLAUDE.md                           # Claude Code 使用的仓库静态事实
 | 3. Clarify Scope | 澄清边界、归属、验收信号 | `requirements-clarification-workflow` | `Clarify Scope` |
 | 4. Gather Evidence | 建立证据映射 | `trace-evidence-workflow` | `Trace Evidence` |
 | 5. Resolve Uncertainty | 处理技术不确定性 | `create-technical-spike` | `Research Spike` |
-| 6. Design | 产出技术设计或接口契约 | `technical-design-workflow` | `Draft Design` |
+| 6. Design | 产出技术设计或接口契约 | `technical-design-workflow` | `Draft Technical Design` |
 | 7. Plan Delivery | 制定阶段或分批交付计划 | - | `Plan Implementation` |
 | 8. Break Down | 拆解为可执行交付切片 | `breakdown-feature-implementation` | `Break Down Implementation` |
 | 9. Plan Verification | 规划验证与验收覆盖 | `breakdown-test` | `Break Down Verification` |
-| 10. Execute | 编码、验证、提交 | `implementation-execution-workflow` | `Run Slice` / `Run Plan` |
+| 10. Execute | 编码、验证、提交 | `implementation-execution-workflow` | `Run Slice` / `Run Plan` / `Run E2E Acceptance` |
 | 11. Review | 发起评审或处理评审反馈 | - | `Request Code Review` / `Process Review Feedback` |
 | 12. Maintain Docs | 文档重命名、归档、清理引用 | `document-lifecycle-workflow` | `Maintain Docs` |
 
@@ -67,6 +67,7 @@ CLAUDE.md                           # Claude Code 使用的仓库静态事实
 | --- | --- | --- |
 | 系统性调试 | `systematic-debugging` | 根因优先的调试方法 |
 | 测试驱动开发 | `test-driven-development` | 先写测试再写代码 |
+| E2E 测试与验收 | `e2e-acceptance` | 自动化全套测试执行、失败分类与验收决策 |
 | 并行代理调度 | `dispatching-parallel-agents` | 协调互不依赖的并行任务 |
 | 隔离工作区 | `using-git-worktrees` | 通过 Git worktree 隔离执行环境 |
 

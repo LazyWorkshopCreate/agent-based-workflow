@@ -1,11 +1,4 @@
----
-name: requirements-discovery-workflow
-description: 'Use when converting research findings or stakeholder input into actionable requirements (requirements discovery, elicitation, requirements document, feature definition, use case analysis).'
-argument-hint: 'Source for requirements, e.g.: authentication research findings, reporting module topic, user onboarding workflow'
-user-invocable: true
----
-
-# Requirements Discovery Workflow
+# Requirements Discovery
 
 ## When to Use
 
@@ -16,15 +9,15 @@ user-invocable: true
 
 ## When Not to Use
 
-- Requirements already exist but are ambiguous — use `requirements-clarification-workflow`
-- The starting point is a broad topic that needs investigation first — use `topic-research-workflow`
+- Requirements already exist but are ambiguous — use `clarification.md`
+- The starting point is a broad topic that needs investigation first — use `research.md`
 - Design scope is already settled and the next step is technical design
 
-## Relationship to Other Workflows
+## Relationship to Other Modules
 
-- **Upstream**: `topic-research-workflow` produces research findings that feed into this workflow
-- **Downstream**: This workflow produces requirements documents that feed into `requirements-clarification-workflow` (if ambiguity remains) or directly into `technical-design-workflow` / `service-delivery-workflow`
-- **Evidence support**: When evidence gaps block requirements definition, use `trace-evidence-workflow` to fill the gap, then return here
+- **Upstream**: `research.md` produces research findings that feed into this module
+- **Downstream**: This module produces requirements documents that feed into `clarification.md` (if ambiguity remains) or directly into `design-workflow`
+- **Evidence support**: When evidence gaps block requirements definition, use `evidence.md` to fill the gap, then return here
 
 ## Procedure
 
@@ -47,5 +40,5 @@ user-invocable: true
 - Use `docs/templates/REQUIREMENTS_DOCUMENT_TEMPLATE.md` for the requirements output.
 - Place requirements documents as date-scoped files under `docs/plans/` using the pattern `YYYYMMDD_requirements-<scope-slug>.md`.
 - Set the initial document status to `Draft`. Follow the requirements lifecycle rules in `docs/README.md` for subsequent status transitions.
-- End by stating one of three outcomes explicitly: `ready-for-design` (requirements are concrete enough for technical design), `needs-clarification` (some requirements are ambiguous — use `requirements-clarification-workflow`), or `needs-research` (evidence gaps require further investigation — use `topic-research-workflow` or `trace-evidence-workflow`).
+- End by stating one of three outcomes explicitly: `ready-for-design` (requirements are concrete enough for technical design), `needs-clarification` (some requirements are ambiguous — use `clarification.md`), or `needs-research` (evidence gaps require further investigation — use `research.md` or `evidence.md`).
 - When requirements are accepted and stable, promote them into `docs/design/` as part of the relevant design document. Archive the standalone requirements document once its content is fully absorbed.

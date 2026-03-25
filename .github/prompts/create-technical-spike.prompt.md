@@ -10,7 +10,7 @@ Investigate one technical uncertainty or evidence gap.
 Requirements:
 
 - Read [workspace instructions](../copilot-instructions.md).
-- Read [create technical spike](../skills/create-technical-spike/SKILL.md).
+- Read [technical spike module](../skills/discovery-workflow/modules/spike.md).
 - Read the live baseline that the spike is meant to unblock from `docs/design/`, `docs/plans/`, `docs/decisions/`, and `docs/status/`.
 - Collect evidence from `docs/reference/` and project source code.
 - Separate confirmed facts, reference-only clues, open gaps, and candidate options.

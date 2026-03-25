@@ -41,16 +41,16 @@ Work progresses through 12 stages. Each stage has a primary skill, prompts for q
 
 | Stage | Purpose | Skill | Quick Prompt |
 | --- | --- | --- | --- |
-| 1. Research | Investigate topics, technologies, domains | `topic-research-workflow` | `Conduct Research` |
-| 2. Discover Requirements | Define requirements from research or topics | `requirements-discovery-workflow` | `Discover Requirements` |
-| 3. Clarify Scope | Resolve ambiguous requirements | `requirements-clarification-workflow` | `Clarify Scope` |
-| 4. Gather Evidence | Build evidence maps | `trace-evidence-workflow` | `Trace Evidence` |
-| 5. Resolve Uncertainty | Investigate technical options | `create-technical-spike` | `Research Spike` |
-| 6. Design | Draft technical design | `technical-design-workflow` | `Draft Design` |
+| 1. Research | Investigate topics, technologies, domains | `discovery-workflow` (research) | `Conduct Research` |
+| 2. Discover Requirements | Define requirements from research or topics | `discovery-workflow` (requirements) | `Discover Requirements` |
+| 3. Clarify Scope | Resolve ambiguous requirements | `discovery-workflow` (clarification) | `Clarify Scope` |
+| 4. Gather Evidence | Build evidence maps | `discovery-workflow` (evidence) | `Trace Evidence` |
+| 5. Resolve Uncertainty | Investigate technical options | `discovery-workflow` (spike) | `Research Spike` |
+| 6. Design | Draft technical design | `design-workflow` | `Draft Technical Design` |
 | 7. Plan Delivery | Phase or tranche planning | — | `Plan Implementation` |
-| 8. Break Down | Split into executable slices | `breakdown-feature-implementation` | `Break Down Implementation` |
-| 9. Plan Verification | Layered test coverage | `breakdown-test` | `Break Down Verification` |
-| 10. Execute | Code, verify, commit | `implementation-execution-workflow` | `Run Slice` / `Run Plan` |
+| 8. Break Down | Split into executable slices | `planning-workflow` (feature-breakdown) | `Break Down Implementation` |
+| 9. Plan Verification | Layered test coverage | `planning-workflow` (test-breakdown) | `Break Down Verification` |
+| 10. Execute | Code, verify, commit | `execution-workflow` (implementation) | `Run Slice` / `Run Plan` / `Run E2E Acceptance` |
 | 11. Review | Prepare or process reviews | — | `Request Review` / `Process Feedback` |
 | 12. Maintain Docs | Rename, move, archive | `document-lifecycle-workflow` | `Maintain Docs` |
 
@@ -58,10 +58,11 @@ Work progresses through 12 stages. Each stage has a primary skill, prompts for q
 
 | Capability | Skill | Purpose |
 | --- | --- | --- |
-| Systematic Debugging | `systematic-debugging` | Root-cause-first debugging for failures |
-| Test-Driven Development | `test-driven-development` | Test-first feature or bugfix work |
-| Parallel Agent Dispatch | `dispatching-parallel-agents` | Coordinate independent parallel tasks |
-| Isolated Workspace | `using-git-worktrees` | Git worktree setup for isolated execution |
+| Systematic Debugging | `execution-workflow` (debugging) | Root-cause-first debugging for failures |
+| Test-Driven Development | `execution-workflow` (tdd) | Test-first feature or bugfix work |
+| E2E Testing and Acceptance | `execution-workflow` (e2e-acceptance) | Full test suite execution with automated triage and acceptance gating |
+| Parallel Agent Dispatch | `execution-workflow` (parallel-agents) | Coordinate independent parallel tasks |
+| Isolated Workspace | `execution-workflow` (worktrees) | Git worktree setup for isolated execution |
 
 ### Visual Asset Generation
 
@@ -92,7 +93,7 @@ Work progresses through 12 stages. Each stage has a primary skill, prompts for q
 - Add domain-specific agents under `.github/agents/`
 - Add domain-specific prompts under `.github/prompts/`
 - Add reference material under `docs/reference/`
-- Add bounded execution scripts under `.github/skills/implementation-execution-workflow/scripts/`
+- Add bounded execution scripts under `.github/skills/execution-workflow/modules/`
 - Remove skills or prompts that don't apply to your project
 
 ## License

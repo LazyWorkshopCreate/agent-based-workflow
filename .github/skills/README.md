@@ -12,24 +12,49 @@ Reusable multi-step workflows for the staged delivery lifecycle.
 
 | Skill | Directory | Use For |
 | --- | --- | --- |
-| Topic Research | `topic-research-workflow` | Structured research on topics, technologies, or domains |
-| Requirements Discovery | `requirements-discovery-workflow` | Discover and define requirements from research or topics |
-| Requirements Clarification | `requirements-clarification-workflow` | Clarify ambiguous scope before design |
-| Trace Evidence | `trace-evidence-workflow` | Build evidence maps for services, features, or design decisions |
-| Technical Spike | `create-technical-spike` | Investigate technical uncertainty |
-| Technical Design | `technical-design-workflow` | Draft or revise technical design documents |
-| API Contract | `api-contract-workflow` | Draft or revise API endpoint contracts |
-| Service Delivery | `service-delivery-workflow` | Advance a service from evidence into coding readiness |
-| Implementation Execution | `implementation-execution-workflow` | Execute approved slices or multi-slice plans |
-| Breakdown Feature | `breakdown-feature-implementation` | Split scope into executable delivery slices |
-| Breakdown Test | `breakdown-test` | Layered verification and acceptance planning |
+| Discovery | `discovery-workflow` | Research, requirements discovery, clarification, evidence tracing, technical spikes — load the matching module |
+| Design | `design-workflow` | Technical design, API contracts, service delivery closure — load the matching module |
+| Planning | `planning-workflow` | Implementation breakdown and test/acceptance breakdown — load the matching module |
+| Execution | `execution-workflow` | Slice or plan execution, worktrees, TDD, E2E acceptance, parallel agents, debugging — load the matching module |
 | Document Lifecycle | `document-lifecycle-workflow` | Rename, move, archive, or clean up docs |
-| Systematic Debugging | `systematic-debugging` | Root-cause debugging for failures |
-| Dispatching Parallel Agents | `dispatching-parallel-agents` | Coordinate independent parallel tasks |
-| Using Git Worktrees | `using-git-worktrees` | Isolated workspace setup |
-| Test-Driven Development | `test-driven-development` | Test-first feature or bugfix work |
 | Generate Mermaid Flowchart | `generate-mermaid-flowchart` | Render Mermaid diagrams to PNG/SVG via local mmdc CLI |
 | Generate AI Image | `generate-ai-image` | Generate cover images and illustrations via OpenRouter API (two-step: prompt optimization → image generation) |
+
+### Discovery Workflow Modules
+
+| Module | File | Use For |
+| --- | --- | --- |
+| Research | `modules/research.md` | Structured investigation before requirements |
+| Requirements | `modules/requirements.md` | Convert findings into actionable requirements |
+| Clarification | `modules/clarification.md` | Resolve ambiguous scope before design |
+| Evidence | `modules/evidence.md` | Build evidence maps for decisions or design |
+| Spike | `modules/spike.md` | Investigate one technical uncertainty |
+
+### Design Workflow Modules
+
+| Module | File | Use For |
+| --- | --- | --- |
+| Technical Design | `modules/technical-design.md` | Platform, infrastructure, shared, or cross-service design |
+| API Contract | `modules/api-contract.md` | One API endpoint or service contract |
+| Service Delivery | `modules/service-delivery.md` | Advance a service from evidence into coding readiness |
+
+### Planning Workflow Modules
+
+| Module | File | Use For |
+| --- | --- | --- |
+| Feature Breakdown | `modules/feature-breakdown.md` | Split scope into executable delivery slices |
+| Test Breakdown | `modules/test-breakdown.md` | Layered verification and acceptance planning |
+
+### Execution Workflow Modules
+
+| Module | File | Use For |
+| --- | --- | --- |
+| Implementation | `modules/implementation.md` | Execute one approved slice or full plan |
+| Worktrees | `modules/worktrees.md` | Set up isolated branch and worktree |
+| TDD | `modules/tdd.md` | Test-first feature or bugfix work |
+| E2E Acceptance | `modules/e2e-acceptance.md` | Full test suite execution with automated triage and acceptance gating |
+| Parallel Agents | `modules/parallel-agents.md` | Coordinate independent parallel tasks |
+| Debugging | `modules/debugging.md` | Root-cause debugging for failures |
 
 ## Choosing Between Prompts And Skills
 

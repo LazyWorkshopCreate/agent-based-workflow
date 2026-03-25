@@ -10,7 +10,7 @@ Build an evidence map for one service, feature, or document decision.
 Requirements:
 
 - Read [workspace instructions](../copilot-instructions.md).
-- Read [trace evidence workflow](../skills/trace-evidence-workflow/SKILL.md).
+- Read [trace evidence module](../skills/discovery-workflow/modules/evidence.md).
 - Keep the invoking agent as coordinator whenever possible. Delegate first-pass evidence collection to the `Evidence Scout` custom agent when that asset is available, then consolidate the scout output into the final evidence note.
 - Start from the relevant live design or plan document under `docs/`.
 - Search `docs/reference/` and project source code for concrete evidence. Use `docs/archive/` only if the user explicitly asks for historical research or the active design leaves an unresolved gap.

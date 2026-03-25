@@ -10,10 +10,10 @@ Design or revise one backend service design document.
 Requirements:
 
 - Read [workspace instructions](../copilot-instructions.md).
-- Read [technical design workflow](../skills/technical-design-workflow/SKILL.md).
+- Read [service delivery module](../skills/design-workflow/modules/service-delivery.md).
 - Read the relevant design files under `docs/design/`, relevant plans under `docs/plans/`, and [outstanding items](../../docs/status/outstanding-items.md) when relevant.
 - For a focused revision to one existing service design file, keep the invoking agent as coordinator and delegate the drafting pass to the `Design Delta Drafter` custom agent when that asset is available.
-- Use [Draft Design](./draft-technical-design.prompt.md) instead if the target is platform, infrastructure, shared runtime, or a cross-service concern rather than one backend service.
+- Use [Draft Technical Design](./draft-technical-design.prompt.md) instead if the target is platform, infrastructure, shared runtime, or a cross-service concern rather than one backend service.
 - Ground the design in verified evidence from `docs/reference/` and project source code.
 - Keep the active document in English.
 - Preserve the current service-document section style already used in the repository.

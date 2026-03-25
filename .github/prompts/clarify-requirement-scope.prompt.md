@@ -1,6 +1,6 @@
 ---
 name: "Clarify Scope"
-description: 'Use when producing a one-shot clarification note for ambiguous scope before design. Keywords: requirement clarification, scope definition, acceptance, functional boundary.'
+description: 'Use when producing a one-shot clarification note for ambiguous scope before design. Keywords: requirement clarification, scope definition, acceptance, functional boundary. Entry condition: requirements exist but scope or boundaries are ambiguous.'
 argument-hint: 'Target to clarify, e.g.: user import scope, payment settlement adjustments, admin template ownership'
 agent: "agent"
 ---
@@ -10,7 +10,7 @@ Clarify one ambiguous request, capability, or feature scope before technical des
 Requirements:
 
 - Read [workspace instructions](../copilot-instructions.md).
-- Read [requirements clarification workflow](../skills/requirements-clarification-workflow/SKILL.md).
+- Read [requirements clarification module](../skills/discovery-workflow/modules/clarification.md).
 - Read the relevant live baseline in `docs/design/`, `docs/plans/`, and `docs/status/` before drawing conclusions.
 - Use `docs/reference/` only as supporting evidence, not as runtime dependencies.
 - Make the following explicit: target outcome, owning service or module, in-scope work, out-of-scope work, tenant and authorization boundaries, acceptance signals, assumptions, unresolved questions, and missing evidence.

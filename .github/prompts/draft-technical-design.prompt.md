@@ -1,5 +1,5 @@
 ---
-name: "Draft Design"
+name: "Draft Technical Design"
 description: 'Use when drafting or revising platform, infrastructure, shared, or cross-service technical design after scope is clarified. Keywords: technical design, platform design, module boundary.'
 argument-hint: 'Target to design, e.g.: backend service update, gateway flow extension, shared auth runtime design'
 agent: "agent"
@@ -10,7 +10,7 @@ Draft or revise one technical design document.
 Requirements:
 
 - Read [workspace instructions](../copilot-instructions.md).
-- Read [technical design workflow](../skills/technical-design-workflow/SKILL.md).
+- Read [technical design module](../skills/design-workflow/modules/technical-design.md).
 - Read the live baseline first: relevant design files under `docs/design/`, current plans under `docs/plans/`, and status under `docs/status/`.
 - For a focused revision to one existing design document, keep the invoking agent as coordinator and delegate the drafting pass to the `Design Delta Drafter` custom agent when that asset is available.
 - Use [Design Service](./design-service.prompt.md) instead if the target is exactly one backend service document.

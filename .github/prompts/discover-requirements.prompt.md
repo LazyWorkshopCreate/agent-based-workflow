@@ -1,6 +1,6 @@
 ---
 name: "Discover Requirements"
-description: 'Use when discovering and defining requirements from research findings, a topic description, or stakeholder input before design can begin. Keywords: requirements discovery, requirements elicitation, requirements document, feature definition.'
+description: 'Use when discovering and defining requirements from research findings, a topic description, or stakeholder input before design can begin. Keywords: requirements discovery, requirements elicitation, requirements document, feature definition. Entry condition: requirements do not yet exist.'
 argument-hint: 'Source for requirements, e.g.: authentication research findings, reporting module topic, user onboarding workflow'
 agent: "agent"
 ---
@@ -10,7 +10,7 @@ Discover and define requirements from research findings, a topic description, or
 Requirements:
 
 - Read [workspace instructions](../copilot-instructions.md).
-- Read [requirements discovery workflow](../skills/requirements-discovery-workflow/SKILL.md).
+- Read [requirements discovery module](../skills/discovery-workflow/modules/requirements.md).
 - Read the input source (research findings, topic description, or stakeholder input).
 - Review existing project context under `docs/design/`, `docs/plans/`, `docs/decisions/`, `docs/status/`, and `docs/reference/`.
 - Identify actors, systems, and boundaries.

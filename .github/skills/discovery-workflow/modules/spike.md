@@ -1,11 +1,4 @@
----
-name: create-technical-spike
-description: 'Use when investigating technical uncertainty before design or implementation (technical spike, evidence gap, option comparison).'
-argument-hint: 'Question to investigate, e.g.: write transaction boundary, data view scope, subscription persistence'
-user-invocable: true
----
-
-# Create Technical Spike
+# Technical Spike
 
 ## When to Use
 
@@ -13,7 +6,7 @@ user-invocable: true
 - Need to compare multiple implementation directions against repository evidence
 - Need to reconcile data schema, existing behavior, and current design assumptions
 
-## When Not To Use
+## When Not to Use
 
 - Scope is already stable and the next step is direct implementation slicing
 - The task is only document renaming, moving, or archiving

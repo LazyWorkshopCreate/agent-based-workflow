@@ -1,11 +1,4 @@
----
-name: service-delivery-workflow
-description: 'Use when advancing service work from evidence into design and implementation readiness (service delivery, design closure, implementation readiness).'
-argument-hint: 'Service or domain + goal, e.g.: Inventory write closure, Admin query scope, Reporting phase entry'
-user-invocable: true
----
-
-# Service Delivery Workflow
+# Service Delivery
 
 ## When to Use
 
@@ -15,9 +8,9 @@ user-invocable: true
 
 ## When Not to Use
 
-- Only a single API contract needs to be defined
+- Only a single API contract needs to be defined — use `api-contract.md` directly
 - Only documents need to be moved, renamed, or archived
-- An already approved slice only needs code execution, verification, and commit completion
+- An already approved slice only needs code execution, verification, and commit completion — use `execution-workflow`
 
 ## Procedure
 
@@ -31,10 +24,10 @@ user-invocable: true
 5. If service scope is still too broad, reduce the target to one capability family or one endpoint family that can be made coding-ready.
 6. For each endpoint or capability family, make service ownership, request and response shape, validation rules, authorization rules, tenant isolation, error handling, and evidence traceability explicit.
 7. If implementation can start, define the next smallest executable slice: affected project, expected DTOs, runtime entry, verification path, and remaining closure items.
-8. Hand approved coding slices to `implementation-execution-workflow` when the next step is actual code execution rather than more readiness work.
+8. Hand approved coding slices to `execution-workflow` when the next step is actual code execution rather than more readiness work.
 9. If implementation cannot start safely, record the blocking gaps in the relevant design document or `docs/status/outstanding-items.md`.
 
-## Deliverable Order
+## Output Guidance
 
 1. Evidence summary
 2. Service-boundary update

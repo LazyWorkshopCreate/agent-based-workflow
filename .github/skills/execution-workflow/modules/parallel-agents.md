@@ -1,10 +1,3 @@
----
-name: dispatching-parallel-agents
-description: 'Use when 2+ independent tasks can run without shared files, branch state, or slice-order dependencies (parallel agents, subagent, independent task, coordinator).'
-argument-hint: 'Targets to parallelize, e.g.: 3 independent verification failures, one evidence sweep plus one design delta, two unrelated review tasks'
-user-invocable: true
----
-
 # Dispatching Parallel Agents
 
 ## When to Use
@@ -33,7 +26,3 @@ user-invocable: true
 
 - List the parallel domains, assigned subagent, expected artifact, and the final reconciliation step.
 - Say explicitly when parallelization is rejected because slice ordering or shared state makes it unsafe.
-
-## References
-
-- [implementation execution workflow](../implementation-execution-workflow/SKILL.md)
