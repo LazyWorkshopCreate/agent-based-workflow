@@ -1,6 +1,6 @@
 ---
 name: using-git-worktrees
-description: 'Use when implementation or plan execution should run in an isolated branch and worktree instead of the current workspace. Keywords: worktree, isolated workspace, branch isolation, plan execution, execution setup.'
+description: 'Use when implementation or plan execution should run in an isolated branch instead of the current workspace (worktree, isolated workspace, branch isolation, plan execution).'
 argument-hint: 'Target to isolate, e.g.: run full plan, start slice execution, prepare isolated branch for change'
 user-invocable: true
 ---

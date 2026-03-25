@@ -1,6 +1,6 @@
 ---
 name: topic-research-workflow
-description: 'Use when conducting structured research on a topic, technology, domain, or external system before requirements or design can begin. Keywords: research, investigation, topic research, technology evaluation, domain analysis, findings report.'
+description: 'Use when structured research on a topic, technology, or domain is needed before requirements or design (research, investigation, topic research, technology evaluation, domain analysis, findings report).'
 argument-hint: 'Topic to research, e.g.: authentication patterns, event-driven architecture, payment gateway options, competitor feature analysis'
 user-invocable: true
 ---

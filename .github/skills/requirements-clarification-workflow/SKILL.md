@@ -1,6 +1,6 @@
 ---
 name: requirements-clarification-workflow
-description: 'Use when clarifying ambiguous scope before technical design. Keywords: requirement clarification, scope definition, acceptance, functional boundary.'
+description: 'Use when clarifying ambiguous scope before technical design (requirement clarification, scope definition, acceptance, functional boundary).'
 argument-hint: 'Target to clarify, e.g.: user import scope, payment adjustment boundary, admin template ownership'
 user-invocable: true
 ---

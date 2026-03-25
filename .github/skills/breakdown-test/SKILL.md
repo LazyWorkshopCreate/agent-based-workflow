@@ -1,6 +1,6 @@
 ---
 name: breakdown-test
-description: 'Use when strengthening test and acceptance coverage. Keywords: test breakdown, acceptance, integration test, verification planning.'
+description: 'Use when strengthening test and acceptance coverage (test breakdown, acceptance, integration test, verification planning).'
 argument-hint: 'Target to break down tests for, e.g.: user queries, inventory write workflows, gateway enforcement'
 user-invocable: true
 ---

@@ -1,6 +1,6 @@
 ---
 name: document-lifecycle-workflow
-description: 'Use when renaming, moving, archiving, or cleaning up docs. Keywords: archive docs, move docs, rename docs.'
+description: 'Use when renaming, moving, archiving, or cleaning up docs (archive, move, rename documents).'
 argument-hint: 'Action to perform, e.g.: archive obsolete analysis pack, rename design doc, sync template references'
 user-invocable: true
 ---

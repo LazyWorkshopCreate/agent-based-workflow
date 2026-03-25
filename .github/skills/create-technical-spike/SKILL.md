@@ -1,6 +1,6 @@
 ---
 name: create-technical-spike
-description: 'Use when investigating technical uncertainty before design or implementation. Keywords: technical spike, evidence gap, option comparison.'
+description: 'Use when investigating technical uncertainty before design or implementation (technical spike, evidence gap, option comparison).'
 argument-hint: 'Question to investigate, e.g.: write transaction boundary, data view scope, subscription persistence'
 user-invocable: true
 ---

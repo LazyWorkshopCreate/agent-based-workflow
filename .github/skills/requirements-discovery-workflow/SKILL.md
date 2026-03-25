@@ -1,6 +1,6 @@
 ---
 name: requirements-discovery-workflow
-description: 'Use when discovering and defining requirements from research findings, a topic description, or stakeholder input before design can begin. Keywords: requirements discovery, requirements elicitation, requirements document, feature definition, use case analysis.'
+description: 'Use when converting research findings or stakeholder input into actionable requirements (requirements discovery, elicitation, requirements document, feature definition, use case analysis).'
 argument-hint: 'Source for requirements, e.g.: authentication research findings, reporting module topic, user onboarding workflow'
 user-invocable: true
 ---

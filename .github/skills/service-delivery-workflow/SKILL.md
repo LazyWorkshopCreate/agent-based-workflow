@@ -1,6 +1,6 @@
 ---
 name: service-delivery-workflow
-description: 'Use when advancing service work from evidence into design and implementation readiness. Keywords: service delivery, design closure, implementation readiness.'
+description: 'Use when advancing service work from evidence into design and implementation readiness (service delivery, design closure, implementation readiness).'
 argument-hint: 'Service or domain + goal, e.g.: Inventory write closure, Admin query scope, Reporting phase entry'
 user-invocable: true
 ---

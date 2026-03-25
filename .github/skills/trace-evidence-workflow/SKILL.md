@@ -1,6 +1,6 @@
 ---
 name: trace-evidence-workflow
-description: 'Use when the main deliverable is an explicit evidence map for a service, feature, or design decision across data, behavior, and current design sources. Keywords: evidence trace, traceability, data mapping, reference mapping.'
+description: 'Use when an explicit evidence map is needed for a service, feature, or design decision (evidence trace, traceability, data mapping, reference mapping).'
 argument-hint: 'Service, feature, or question, e.g.: stock receipt fields, reporting scope, admin workstation evidence'
 user-invocable: true
 ---

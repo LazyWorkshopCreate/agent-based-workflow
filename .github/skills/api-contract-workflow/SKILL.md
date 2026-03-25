@@ -1,6 +1,6 @@
 ---
 name: api-contract-workflow
-description: 'Use when drafting or revising an API endpoint or service contract. Keywords: API design, endpoint contract, validation, error code.'
+description: 'Use when drafting or revising an API endpoint or service contract. Triggers: API design, endpoint contract, validation, error code.'
 argument-hint: 'Service + endpoint, e.g.: Inventory get_stock_data, Sales settlement write contract'
 user-invocable: true
 ---

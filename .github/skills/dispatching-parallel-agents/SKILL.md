@@ -1,6 +1,6 @@
 ---
 name: dispatching-parallel-agents
-description: 'Use when 2 or more independent investigations or worker tasks can run safely without shared files, branch state, or slice-order dependencies. Keywords: parallel agents, subagent, independent task, coordinator.'
+description: 'Use when 2+ independent tasks can run without shared files, branch state, or slice-order dependencies (parallel agents, subagent, independent task, coordinator).'
 argument-hint: 'Targets to parallelize, e.g.: 3 independent verification failures, one evidence sweep plus one design delta, two unrelated review tasks'
 user-invocable: true
 ---

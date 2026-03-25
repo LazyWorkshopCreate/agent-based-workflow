@@ -1,6 +1,6 @@
 ---
 name: test-driven-development
-description: 'Use when a feature or bugfix changes code behavior and a practical automated harness or failing-first verification asset can be used. Keywords: TDD, test first, failing test, bugfix, regression proof.'
+description: 'Use when a feature or bugfix changes code behavior and an automated test harness is available (TDD, test first, failing test, bugfix, regression proof).'
 argument-hint: 'Target for test-first, e.g.: routing fix, validation helper change, query regression'
 user-invocable: true
 ---

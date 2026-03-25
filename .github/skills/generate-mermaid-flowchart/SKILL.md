@@ -1,6 +1,6 @@
 ---
 name: generate-mermaid-flowchart
-description: 'Use when generating flowchart or diagram images from Mermaid syntax for documentation, articles, or presentations. Keywords: mermaid, flowchart, diagram, render, PNG, SVG, visualization.'
+description: 'Use when rendering Mermaid syntax into diagram image files for docs or articles (mermaid, flowchart, diagram, PNG, SVG, visualization).'
 argument-hint: 'Mermaid code or description of the diagram to generate, e.g.: delivery lifecycle flowchart, service architecture diagram'
 user-invocable: true
 ---

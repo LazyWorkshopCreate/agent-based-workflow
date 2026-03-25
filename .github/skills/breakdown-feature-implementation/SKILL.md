@@ -1,6 +1,6 @@
 ---
 name: breakdown-feature-implementation
-description: 'Use when splitting scope into executable implementation slices. Keywords: implementation breakdown, delivery slices, task decomposition.'
+description: 'Use when splitting scope into executable implementation slices (implementation breakdown, delivery slices, task decomposition).'
 argument-hint: 'Target to break down, e.g.: write tranche, admin queries, report catalog implementation'
 user-invocable: true
 ---

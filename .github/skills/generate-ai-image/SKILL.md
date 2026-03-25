@@ -1,6 +1,6 @@
 ---
 name: generate-ai-image
-description: 'Use when generating AI images via OpenRouter API for articles, cover images, or illustrations. The calling agent crafts the complete image prompt; the script generates the image directly without additional LLM optimization unless explicitly requested. Keywords: AI image, nano banana, OpenRouter, cover image, illustration, WeChat, text-to-image, Gemini, image generation.'
+description: 'Use when generating AI cover images or illustrations via OpenRouter API (AI image, OpenRouter, cover image, WeChat, text-to-image, Gemini, image generation).'
 argument-hint: 'Description of the image to generate, e.g.: WeChat cover for agent-based workflow article, illustration showing 12-stage delivery lifecycle'
 user-invocable: true
 ---

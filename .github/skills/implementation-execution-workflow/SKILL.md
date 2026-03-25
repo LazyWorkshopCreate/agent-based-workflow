@@ -1,6 +1,6 @@
 ---
 name: implementation-execution-workflow
-description: 'Use when an approved delivery slice or approved multi-slice plan already exists and the next step is coordinated execution rather than more design or planning. Keywords: approved slice, approved plan, coordinated execution, implementation execution, worktree.'
+description: 'Use when an approved delivery slice or plan exists and the next step is execution (approved slice, approved plan, coordinated execution, implementation execution, worktree).'
 argument-hint: 'Plan doc, slice, or full plan, e.g.: implementation-checklist.md slice 1, implementation-checklist.md full plan'
 user-invocable: true
 ---

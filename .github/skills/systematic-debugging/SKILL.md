@@ -1,6 +1,6 @@
 ---
 name: systematic-debugging
-description: 'Use when tests fail, runtime probes behave unexpectedly, or a change is blocked by an unclear root cause. Keywords: debugging, root cause, failing test, unexpected behavior, verification failure.'
+description: 'Use when tests fail, behavior is unexpected, or a change is blocked by unknown root cause (debugging, root cause, failing test, unexpected behavior, verification failure).'
 argument-hint: 'Target to debug, e.g.: slice verification failure, gateway routing regression, runtime probe timeout'
 user-invocable: true
 ---

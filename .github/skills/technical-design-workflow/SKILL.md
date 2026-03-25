@@ -1,6 +1,6 @@
 ---
 name: technical-design-workflow
-description: 'Use when drafting or revising technical design after scope is clarified. Keywords: technical design, backend design, platform design, module boundary.'
+description: 'Use when drafting or revising technical design after scope is clarified (technical design, backend design, platform design, module boundary).'
 argument-hint: 'Target to design, e.g.: backend design update, shared auth design, gateway request flow extension'
 user-invocable: true
 ---
