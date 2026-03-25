@@ -80,7 +80,7 @@ This repository follows a **12-stage** staged delivery lifecycle. Full stage det
 
 **Cross-cutting:** Systematic Debugging · Test-Driven Development · Parallel Agent Dispatch · Isolated Workspace (worktrees) · Mermaid Diagrams · AI Image Generation.
 
-**Subagents** (parent-coordinated, never user-facing): Evidence Scout · Design Delta Drafter · Slice Boundary Auditor · Delivery Slice Executor · Verification Gate Runner · Document Ref Cleanup Executor.
+**Subagents** (parent-coordinated, never user-facing): Evidence Scout · Design Delta Drafter · Slice Boundary Auditor · Delivery Slice Executor · Verification Gate Runner · E2E Acceptance Runner · Document Ref Cleanup Executor.
 
 **Templates** (`docs/templates/`): RESEARCH_FINDINGS · ANALYSIS_DOCUMENT · REQUIREMENTS_DOCUMENT · REQUIREMENT_CLARIFICATION · EVIDENCE_TRACEABILITY · TECHNICAL_SPIKE · TECHNICAL_DESIGN · SERVICE_DESIGN · API_CONTRACT · DECISION_RECORD · IMPLEMENTATION_PLAN · FEATURE_IMPLEMENTATION_BREAKDOWN · STAGE_DELIVERY_TASK_LIST · TEST_BREAKDOWN · DOC_MAINTENANCE_CHECKLIST · REFERENCE_DOCUMENT.
 

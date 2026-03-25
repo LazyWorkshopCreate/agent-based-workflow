@@ -65,7 +65,7 @@ One-shot slash-command entry points for the staged delivery lifecycle.
 | Break Down Implementation | (none by default) |
 | Run Plan | Slice Boundary Auditor, Delivery Slice Executor, Verification Gate Runner |
 | Run Slice | Slice Boundary Auditor, Delivery Slice Executor, Verification Gate Runner |
-| Run E2E Acceptance | Verification Gate Runner |
+| Run E2E Acceptance | E2E Acceptance Runner, Verification Gate Runner |
 | Break Down Verification | (none by default) |
 | Request Code Review | (none by default) |
 | Process Review Feedback | (none by default) |

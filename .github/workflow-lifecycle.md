@@ -179,7 +179,9 @@ These capabilities layer on top of any primary stage when their trigger conditio
 - **Prompt:** `Run E2E Acceptance` (`run-e2e-acceptance.prompt.md`)
 - **Trigger:** Full E2E, integration, or acceptance test suites need to be run with automated failure triage and acceptance gating.
 - **Method:** Discover test infrastructure → validate environment → execute test suites in layer order → analyze and triage failures → auto-remediate fixable issues → produce acceptance decision.
-- **Subagent:** `Verification Gate Runner` — use for individual layer execution when timeout-safe bounded execution is needed.
+- **Subagents:**
+  - `E2E Acceptance Runner` — use as the primary worker to execute the full acceptance pipeline (infrastructure discovery, environment validation, multi-layer execution, failure triage, auto-remediation, and acceptance decision).
+  - `Verification Gate Runner` — delegated by E2E Acceptance Runner for individual layer execution when timeout-safe bounded execution is needed.
 
 ---
 
@@ -216,6 +218,7 @@ All agents under `.github/agents/` are parent-coordinated. They are never direct
 | `Slice Boundary Auditor` | `execution-workflow` (`implementation.md`) | Audit one slice for missing prerequisites, scope creep, or verification gaps before execution |
 | `Delivery Slice Executor` | `execution-workflow` (`implementation.md`) | Execute one approved slice: implement, verify, log, and commit |
 | `Verification Gate Runner` | `execution-workflow` (`implementation.md`) | Run the narrowest bounded verification chain without editing code |
+| `E2E Acceptance Runner` | `execution-workflow` (`e2e-acceptance`) | Run full acceptance pipeline: infrastructure discovery, multi-layer test execution, failure triage, auto-remediation, and acceptance decision |
 | `Document Ref Cleanup Executor` | `document-lifecycle-workflow` | Update stale references after a rename, move, or archive action |
 
 ---

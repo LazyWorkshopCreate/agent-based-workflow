@@ -32,7 +32,8 @@
 - If the current run needs an isolated branch or workspace and none is active yet, use `worktrees.md` before execution instead of improvising path conventions.
 - Prefer the [Slice Boundary Auditor](../../../agents/slice-boundary-auditor.agent.md) subagent before execution when a slice boundary, prerequisite set, or verification gate is not already explicit in the governing artifact or current run state.
 - When delegating a slice to the [Delivery Slice Executor](../../../agents/delivery-slice-executor.agent.md), pass an explicit bounded execution profile unless the user already supplied one.
-- Prefer the [Verification Gate Runner](../../../agents/verification-gate-runner.agent.md) subagent for separate bounded verification passes or plan-level acceptance instead of raw parent-side command execution.
+- Prefer the [Verification Gate Runner](../../../agents/verification-gate-runner.agent.md) subagent for separate bounded verification passes instead of raw parent-side command execution.
+- Prefer the [E2E Acceptance Runner](../../../agents/e2e-acceptance-runner.agent.md) subagent for plan-level or tranche-level acceptance when a full E2E or acceptance test suite exists.
 - If execution hits failing tests, runtime regressions, or unexpected behavior, switch to `debugging.md` before attempting more code changes.
 - If the current run surfaces multiple independent investigations or non-overlapping worker tasks, use `parallel-agents.md` to keep the parent as coordinator; do not parallelize ordered slice implementation in the same plan.
 - When the slice is a code-focused feature or bugfix and a practical automated harness exists, prefer `tdd.md` inside the slice boundary instead of implementation-first editing.
@@ -60,7 +61,7 @@
    - In plan mode, have the slice executor append the current slice result to the plan log before creating the slice commit so the log update and slice change set remain in the same commit.
    - Do not start the next slice before the current slice is verified, logged, and committed.
 10. If verification fails or the slice is blocked by a design, evidence, or environment gap, stop execution, append the blocker to the plan log when one exists, record the blocker in the relevant design document or `docs/status/outstanding-items.md`, and do not spill unfinished slice work into the next commit.
-11. After all slices in plan mode are complete, run the plan-level acceptance chain defined by the governing plan. Prefer `e2e-acceptance.md` when a full E2E or acceptance test suite exists; fall back to the [Verification Gate Runner](../../../agents/verification-gate-runner.agent.md) for narrower bounded checks.
+11. After all slices in plan mode are complete, run the plan-level acceptance chain defined by the governing plan. Prefer `e2e-acceptance.md` with the [E2E Acceptance Runner](../../../agents/e2e-acceptance-runner.agent.md) subagent when a full E2E or acceptance test suite exists; fall back to the [Verification Gate Runner](../../../agents/verification-gate-runner.agent.md) for narrower bounded checks.
 12. If the plan-level verification succeeds and the work ran on a dedicated branch or worktree, merge that branch back to the main branch without squashing the per-slice commits unless the user explicitly requests a different merge strategy.
 13. If the final merge or acceptance verification fails, stop and record the blocker in the plan log and the correct active document rather than forcing a partial merge.
 

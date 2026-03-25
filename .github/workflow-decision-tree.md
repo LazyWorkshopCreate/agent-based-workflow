@@ -78,4 +78,5 @@ All agents listed below are parent-coordinated subagents. They are not direct us
 - `Slice Boundary Auditor`: Use inside `Run Slice` or `Run Plan` before execution when a slice boundary, prerequisite set, or verification gate is still unclear.
 - `Delivery Slice Executor`: Use inside `Run Slice` or `Run Plan` for the actual implementation pass of exactly one approved delivery slice.
 - `Verification Gate Runner`: Use inside `Run Slice` or `Run Plan` when bounded verification or final acceptance should stay separate from the implementation pass.
+- `E2E Acceptance Runner`: Use inside `Run E2E Acceptance` or `Run Plan` (plan-level acceptance) to execute the full acceptance pipeline — infrastructure discovery, multi-layer test execution, failure triage, auto-remediation, and acceptance decision.
 - `Document Ref Cleanup Executor`: Use inside `document-lifecycle-workflow` or `Maintain Docs` after one rename, move, archive, or layout cleanup to update README entries, indexes, and stale references.

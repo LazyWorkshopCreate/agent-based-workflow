@@ -116,7 +116,8 @@ When the VS Code built-in browser tools are available (`open_browser_page`, `rea
 
 ## Delegation Defaults
 
-- Use the [Verification Gate Runner](../../../agents/verification-gate-runner.agent.md) subagent for individual layer execution when isolation between layers is important or when timeout-safe bounded execution is needed.
+- Prefer the [E2E Acceptance Runner](../../../agents/e2e-acceptance-runner.agent.md) subagent to execute the full acceptance pipeline (infrastructure discovery, environment validation, multi-layer test execution, failure triage, auto-remediation, and acceptance decision) as a bounded worker step.
+- The E2E Acceptance Runner internally delegates to the [Verification Gate Runner](../../../agents/verification-gate-runner.agent.md) subagent for individual layer execution when isolation between layers is important or when timeout-safe bounded execution is needed.
 - If a real-bug failure needs root-cause analysis, delegate to `debugging.md` rather than attempting speculative fixes during the acceptance run.
 - If the caller is `implementation.md` in plan mode, return the acceptance result to the parent coordinator for plan-log update and merge-back decision.
 
