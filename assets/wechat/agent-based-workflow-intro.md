@@ -200,7 +200,7 @@ Copilot 加载 `execution-workflow` 的 `implementation` 模块（plan 模式）
 | **E2E Acceptance Runner** | 执行完整验收流水线：基础设施发现、多层测试、失败分类、自动修复、验收决策 | `execution-workflow` (e2e-acceptance) |
 | **Document Ref Cleanup Executor** | 文档重命名后更新引用 | `document-lifecycle-workflow` |
 
-![子代理委派模型](diagrams/subagent-delegation.png)
+![子代理委派模型](diagrams/subagent-delegation-ai.png)
 
 这种 **"父级协调 + 子代理执行"** 的模式，让每个代理的职责边界清晰，避免了"一个 Agent 什么都干"导致的范围膨胀问题。
 
