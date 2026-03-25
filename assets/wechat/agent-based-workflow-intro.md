@@ -29,7 +29,7 @@
 | 资产类型 | 位置 | 作用 |
 |---------|------|------|
 | **Prompts** | `.github/prompts/` | 一次性任务的快速入口，类似"快捷指令" |
-| **Skills** | `.github/skills/*/SKILL.md` | 多步骤可复用工作流，包含分阶段推理逻辑 |
+| **Skills** | `.github/skills/*/SKILL.md` | 多步骤可复用工作流，每个 Skill 下含多个模块 |
 | **Agents** | `.github/agents/` | 由父级流程协调的专业子代理 |
 | **Templates** | `docs/templates/` | 16 种正式文档模板，覆盖调研到归档 |
 
@@ -41,7 +41,7 @@
 
 ## 三、12 阶段交付生命周期
 
-这套工作流把软件研发分为 12 个阶段。每个阶段都有对应的 Skill（工作流）和 Prompt（快捷入口），部分阶段还可以委派子 Agent 执行具体任务。
+这套工作流把软件研发分为 12 个阶段。每个阶段都有对应的 Skill 模块和 Prompt（快捷入口），部分阶段还可以委派子 Agent 执行具体任务。
 
 ![交付生命周期](diagrams/delivery-lifecycle-ai.png)
 
@@ -51,18 +51,20 @@
 
 | 阶段 | 做什么 | 对应 Skill | 快捷 Prompt |
 |------|--------|-----------|-------------|
-| 1. Research | 调研主题 / 技术 / 领域 | `topic-research-workflow` | `Conduct Research` |
-| 2. Discover | 从调研提炼需求 | `requirements-discovery-workflow` | `Discover Requirements` |
-| 3. Clarify | 澄清边界、归属、验收 | `requirements-clarification-workflow` | `Clarify Scope` |
-| 4. Evidence | 建立证据映射 | `trace-evidence-workflow` | `Trace Evidence` |
-| 5. Spike | 技术选型 / 可行性验证 | `create-technical-spike` | `Research Spike` |
-| 6. Design | 技术设计 / API 契约 | `technical-design-workflow` | `Draft Technical Design` |
+| 1. Research | 调研主题 / 技术 / 领域 | `discovery-workflow` (research) | `Conduct Research` |
+| 2. Discover | 从调研提炼需求 | `discovery-workflow` (requirements) | `Discover Requirements` |
+| 3. Clarify | 澄清边界、归属、验收 | `discovery-workflow` (clarification) | `Clarify Scope` |
+| 4. Evidence | 建立证据映射 | `discovery-workflow` (evidence) | `Trace Evidence` |
+| 5. Spike | 技术选型 / 可行性验证 | `discovery-workflow` (spike) | `Research Spike` |
+| 6. Design | 技术设计 / API 契约 | `design-workflow` | `Draft Technical Design` / `Design Service` / `Design API Contract` |
 | 7. Plan | 制定阶段或分批计划 | — | `Plan Implementation` |
-| 8. Break Down | 拆解为交付切片 | `breakdown-feature-implementation` | `Break Down Implementation` |
-| 9. Verify Plan | 规划验证覆盖 | `breakdown-test` | `Break Down Verification` |
-| 10. Execute | 编码、验证、提交 | `implementation-execution-workflow` | `Run Slice` / `Run Plan` / `Run E2E Acceptance` |
-| 11. Review | 评审 / 处理评审反馈 | — | `Request Code Review` |
+| 8. Break Down | 拆解为交付切片 | `planning-workflow` (feature-breakdown) | `Break Down Implementation` |
+| 9. Verify Plan | 规划验证覆盖 | `planning-workflow` (test-breakdown) | `Break Down Verification` |
+| 10. Execute | 编码、验证、提交 | `execution-workflow` (implementation) | `Run Slice` / `Run Plan` / `Run E2E Acceptance` |
+| 11. Review | 评审 / 处理评审反馈 | — | `Request Code Review` / `Process Review Feedback` |
 | 12. Maintain | 文档维护 | `document-lifecycle-workflow` | `Maintain Docs` |
+
+你会注意到，前 5 个阶段（调研→发现→澄清→证据→Spike）全都由同一个 `discovery-workflow` Skill 的不同模块承载；8–9 阶段由 `planning-workflow` 承载；10 阶段由 `execution-workflow` 承载。这种**统一 Skill + 模块化拆分**的架构，让每个阶段自成闭环，又共享通用的上下文管理和证据传递机制。
 
 ---
 
@@ -72,33 +74,57 @@
 
 ### Step 1：调研（Prompt → Skill → Agent）
 
-你在 Copilot Chat 中使用 `Conduct Research` prompt：
+你在 Copilot Chat 中输入斜杠命令 `/Conduct Research`，或直接描述：
 
 > "帮我调研主流电商平台的优惠券系统设计模式"
 
-Copilot 加载 `topic-research-workflow` Skill，按阶段执行：
+Copilot 加载 `discovery-workflow` 的 `research` 模块，按阶段执行：
 1. 明确调研边界
 2. 委派 **Evidence Scout** 子代理扫描仓库已有资料
 3. 系统性调研技术方案和行业实践
 4. 区分事实与推测
 5. 对比多方案，输出调研报告（使用 `RESEARCH_FINDINGS_TEMPLATE.md`）
 
-### Step 2：需求发现
+### Step 2：需求发现（Prompt → Skill）
 
-基于调研结果，使用 `Discover Requirements` prompt，输出需求文档（`REQUIREMENTS_DOCUMENT_TEMPLATE.md`）。
+你在 Copilot Chat 中输入斜杠命令 `/Discover Requirements`，或直接描述：
 
-### Step 3：技术设计
+> "基于刚才的优惠券调研报告，帮我提炼出需求文档"
 
-使用 `Design Service` prompt，产出服务设计文档（`SERVICE_DESIGN_TEMPLATE.md`），包含：
-- 服务边界与职责
-- 数据模型
-- API 契约（请求/响应/校验/错误码）
-- 架构图
-- 模块划分
+Copilot 加载 `discovery-workflow` 的 `requirements` 模块，按阶段执行：
+1. 读取 Step 1 产出的调研报告，提取已确认事实
+2. 区分功能需求和非功能需求
+3. 为每条需求定义验收标准和归属边界
+4. 识别依赖和前置条件
+5. 输出需求文档（使用 `REQUIREMENTS_DOCUMENT_TEMPLATE.md`），包含需求清单、验收标准、优先级排序和待澄清项
 
-### Step 4：实施拆解
+### Step 3：技术设计（Prompt → Skill → Agent）
 
-使用 `Break Down Implementation` prompt，将设计拆解为多个交付切片（`FEATURE_IMPLEMENTATION_BREAKDOWN_TEMPLATE.md`）：
+你在 Copilot Chat 中输入斜杠命令 `/Design Service`，或直接描述：
+
+> "基于优惠券服务的需求文档，帮我做服务设计"
+
+Copilot 加载 `design-workflow` 的 `service-delivery` 模块，按阶段执行：
+1. 读取需求文档，确认设计范围和约束
+2. 委派 **Evidence Scout** 子代理扫描仓库中已有的相关设计和参考资料
+3. 定义服务边界与职责划分
+4. 设计数据模型和存储方案
+5. 为每个 API 端点定义契约（请求/响应/校验规则/错误码）
+6. 识别未闭环项，记录到设计文档的 closure items 中
+7. 输出服务设计文档（使用 `SERVICE_DESIGN_TEMPLATE.md`），如需独立的 API 契约文档则同时产出 `API_CONTRACT_TEMPLATE.md`
+
+### Step 4：实施拆解（Prompt → Skill）
+
+你在 Copilot Chat 中输入斜杠命令 `/Break Down Implementation`，或直接描述：
+
+> "把优惠券服务设计拆解成可执行的交付切片"
+
+Copilot 加载 `planning-workflow` 的 `feature-breakdown` 模块，按阶段执行：
+1. 读取服务设计文档，识别所有可独立交付的功能单元
+2. 确定切片之间的依赖关系和执行顺序
+3. 为每个切片定义验证动作和通过信号
+4. 标注每个切片的前置条件和完成标志
+5. 输出功能拆解文档（使用 `FEATURE_IMPLEMENTATION_BREAKDOWN_TEMPLATE.md`），包含切片索引表：
 
 | 切片 ID | 目标 | 前置条件 | 验证动作 | 通过信号 |
 |---------|------|---------|---------|---------|
@@ -107,32 +133,71 @@ Copilot 加载 `topic-research-workflow` Skill，按阶段执行：
 | S3 | 使用规则引擎 | S2 | 集成测试 | 规则校验正确 |
 | ... | ... | ... | ... | ... |
 
-### Step 5：逐片执行
+### Step 5：逐片执行（Prompt → Skill → Agent）
 
-使用 `Run Slice` prompt，执行一个切片：
-1. **Slice Boundary Auditor** 子代理先审计切片边界
-2. **Delivery Slice Executor** 子代理执行实现
-3. 编码 → 测试 → 验证 → 一个 commit
-4. 如果测试失败，自动切换到 `systematic-debugging` 工作流
+拆解完成后，有两种执行方式：
 
-**关键约束：每次只执行一个切片，每个切片一个 commit，不跨界。**
+**方式 A：逐片执行。** 输入斜杠命令 `/Run Slice`，或直接描述：
+
+> "执行优惠券服务的切片 S1：领域模型与数据库迁移"
+
+Copilot 加载 `execution-workflow` 的 `implementation` 模块，按阶段执行：
+1. 委派 **Slice Boundary Auditor** 子代理审计切片边界——确认前置条件已满足、范围没有越界、验证动作可执行
+2. 委派 **Delivery Slice Executor** 子代理执行实现——探索代码库、编写代码、运行验证
+3. 执行切片定义的验证动作（运行迁移脚本），确认通过信号（表结构正确创建）
+4. 如果验证失败，自动切换到 `execution-workflow` 的 `debugging` 模块，走根因分析流程
+5. 验证通过后，更新相关活跃文档，产出一个切片级的 git commit
+
+**方式 B：整体执行。** 输入斜杠命令 `/Run Plan`，或直接描述：
+
+> "执行优惠券服务的完整实施计划"
+
+Copilot 加载 `execution-workflow` 的 `implementation` 模块（plan 模式），按阶段执行：
+1. 读取功能拆解文档，确认所有切片的状态和依赖顺序
+2. 使用 `execution-workflow` 的 `worktrees` 模块，创建 Git worktree 隔离工作区
+3. 按顺序逐片执行——每个切片走与方式 A 相同的流程（审计 → 实现 → 验证 → commit）
+4. 每个切片完成后，记录执行日志，如遇阻塞自动切换到 debugging 模块
+5. 全部切片完成后，委派 **Verification Gate Runner** 子代理运行最终验收验证
+6. 合并 worktree 回主分支，产出完整的执行报告
+
+**关键约束：无论哪种方式，每次只执行一个切片，每个切片一个 commit，不跨界。**
+
+> ⚠️ **实践提示：** 虽然模板生成的执行计划要求每个切片完成后单独提交，但 VS Code 等 agent 开发者工具的默认提示词可能包含"除非用户明确要求，否则不执行 git commit"的安全约束。这会导致计划中的自动提交步骤被静默跳过。如果你需要每个切片完成后都真正提交，请在输入中明确要求，例如：*"执行切片 S1，**完成后提交**"* 或 *"执行完整计划，**每个切片完成后分别提交**"*。
 
 ![端到端示例：优惠券服务](diagrams/example-workflow-ai.png)
 
 ---
 
-## 五、6 个专业子代理
+## 五、7 个统一 Skill 和它们的模块
+
+与许多 AI 工作流工具为每个任务独立定义一个 Skill 不同，这套模板采用了**模块化 Skill 架构**。7 个顶层 Skill 各自包含若干功能模块：
+
+| Skill | 包含模块 | 覆盖阶段 |
+|-------|---------|---------|
+| `discovery-workflow` | research · requirements · clarification · evidence · spike | 1–5 |
+| `design-workflow` | technical-design · api-contract · service-delivery | 6 |
+| `planning-workflow` | feature-breakdown · test-breakdown | 8–9 |
+| `execution-workflow` | implementation · worktrees · tdd · e2e-acceptance · parallel-agents · debugging | 10 + 跨阶段 |
+| `document-lifecycle-workflow` | （单模块） | 12 |
+| `generate-mermaid-flowchart` | （单模块） | 可视化 |
+| `generate-ai-image` | （单模块） | 可视化 |
+
+这种设计的好处是：**同一领域的模块共享上下文传递、证据管理和错误处理逻辑**，不需要在每个独立 Skill 中重复定义。
+
+---
+
+## 六、6 个专业子代理
 
 这套系统内置了 6 个专业子代理（Agent），它们由 Skill 或 Prompt 协调调用，**不直接面向用户**：
 
 | 子代理 | 角色 | 谁来调用 |
 |--------|------|---------|
-| **Evidence Scout** | 只读证据收集，不写代码 | 调研、设计阶段 |
-| **Design Delta Drafter** | 对已有设计文档做定向修改 | 设计阶段 |
-| **Slice Boundary Auditor** | 执行前审计切片边界 | 执行阶段 |
-| **Delivery Slice Executor** | 实现一个切片的完整流程 | 执行阶段 |
-| **Verification Gate Runner** | 独立运行验证流程 | 执行阶段 |
-| **Document Ref Cleanup** | 文档重命名后更新引用 | 维护阶段 |
+| **Evidence Scout** | 只读证据收集，不写代码 | `discovery-workflow` (research / evidence)、设计阶段 |
+| **Design Delta Drafter** | 对已有设计文档做定向修改 | `design-workflow` |
+| **Slice Boundary Auditor** | 执行前审计切片边界 | `execution-workflow` (implementation) |
+| **Delivery Slice Executor** | 实现一个切片的完整流程 | `execution-workflow` (implementation) |
+| **Verification Gate Runner** | 独立运行验证流程 | `execution-workflow` (implementation / e2e-acceptance) |
+| **Document Ref Cleanup Executor** | 文档重命名后更新引用 | `document-lifecycle-workflow` |
 
 ![子代理委派模型](diagrams/subagent-delegation-ai.png)
 
@@ -140,7 +205,7 @@ Copilot 加载 `topic-research-workflow` Skill，按阶段执行：
 
 ---
 
-## 六、16 种文档模板
+## 七、16 种文档模板
 
 别小看模板——在 AI 驱动的研发流程里，模板是**结构化输出**的保障。没有模板，AI 生成的文档就是一堆自由散文。
 
@@ -158,7 +223,7 @@ Copilot 加载 `topic-research-workflow` Skill，按阶段执行：
 - `SERVICE_DESIGN_TEMPLATE.md` — 服务设计
 - `API_CONTRACT_TEMPLATE.md` — API 接口契约
 - `EVIDENCE_TRACEABILITY_TEMPLATE.md` — 证据追踪矩阵
-- `DECISION_RECORD_TEMPLATE.md` — 决策记录
+- `DECISION_RECORD_TEMPLATE.md` — 决策记录（可在任意阶段产出）
 
 **实施阶段**
 - `IMPLEMENTATION_PLAN_TEMPLATE.md` — 实施计划
@@ -172,18 +237,18 @@ Copilot 加载 `topic-research-workflow` Skill，按阶段执行：
 
 ---
 
-## 七、跨阶段工程能力
+## 八、跨阶段工程能力
 
-除了 12 个阶段，这套系统还内置了 4 种**跨阶段工程能力**，可以叠加到任何主阶段上：
+除了 12 个阶段的主线流程，`execution-workflow` 还内置了 5 种**跨阶段工程能力**，可以叠加到任何主阶段上：
 
-### 1. 系统性调试 `systematic-debugging`
+### 1. 系统性调试 `execution-workflow` (debugging)
 
 当测试失败或行为异常时：
 - **不猜**——先复现、收集证据
 - 确认失败的层和边界
 - 形成一个假设 → 用最小变更验证 → 确认根因 → 修复 → 回归验证
 
-### 2. 测试驱动开发 `test-driven-development`
+### 2. 测试驱动开发 `execution-workflow` (tdd)
 
 改动涉及行为变更且有自动化测试工具时：
 - 先写最窄的失败测试
@@ -191,13 +256,20 @@ Copilot 加载 `topic-research-workflow` Skill，按阶段执行：
 - 实现最小代码变更
 - 测试通过后才重构
 
-### 3. 并行代理调度 `dispatching-parallel-agents`
+### 3. E2E 测试与验收 `execution-workflow` (e2e-acceptance)
+
+需要运行完整测试套件并做验收决策时：
+- 自动发现测试基础设施 → 验证环境 → 按层级顺序执行测试
+- 分析并分类失败 → 自动修复可修复问题
+- 输出验收决策报告
+
+### 4. 并行代理调度 `execution-workflow` (parallel-agents)
 
 当两个以上任务互不依赖时，可以安全并行：
 - 不共享文件、分支状态、或切片依赖
 - 不在一个计划内并行执行有序切片
 
-### 4. 隔离工作区 `using-git-worktrees`
+### 5. 隔离工作区 `execution-workflow` (worktrees)
 
 大范围实施前，用 Git worktree 创建隔离环境：
 - 不干扰当前工作区
@@ -205,7 +277,7 @@ Copilot 加载 `topic-research-workflow` Skill，按阶段执行：
 
 ---
 
-## 八、可视化资产生成
+## 九、可视化资产生成
 
 除了工程流程管控，这套模板还内置了两个**可视化资产生成 Skill**，让文档和文章里的图表不再靠手画：
 
@@ -218,16 +290,13 @@ Copilot 加载 `topic-research-workflow` Skill，按阶段执行：
 
 支持的图表类型包括：`flowchart`、`sequenceDiagram`、`classDiagram`、`stateDiagram`、`erDiagram`、`gantt`、`pie`、`mindmap` 等。
 
-**前置条件：** 安装 `@mermaid-js/mermaid-cli`（`npm install -g @mermaid-js/mermaid-cli`）。
+**前置条件：** 安装 `@mermaid-js/mermaid-cli`（`npm install -g @mermaid-js/mermaid-cli`），或运行仓库内的 `scripts/install-agent-dev-tools` 脚本一键安装。
 
 > 💡 如果目标平台原生支持 Mermaid 渲染（如 GitHub Markdown），直接用内联代码块即可，不需要渲染成图片。
 
 ### 2. AI 图片生成 `generate-ai-image`
 
-需要公众号封面图、文章插图、或其他精美的视觉素材？这个 Skill 采用**两步流程**：
-
-1. **提示词优化**：先调用文本 LLM（默认 `gpt-4o-mini`），将你的描述转化为优化的图片生成提示词
-2. **图片生成**：再调用图片生成模型（默认 Nano Banana 2 / `gemini-3.1-flash-image-preview`），产出最终图片
+需要公众号封面图、文章插图、或其他精美的视觉素材？这个 Skill 由调用方直接编写图片生成提示词，然后调用生成脚本产出最终图片。如需用 LLM 优化提示词，可通过 `-OptimizePrompt` 参数显式触发。
 
 支持两种尺寸风格：
 - **`cover`**：1792×1024 横版，适合微信公众号封面（满足最低 900×383 要求）
@@ -239,38 +308,50 @@ Copilot 加载 `topic-research-workflow` Skill，按阶段执行：
 
 ---
 
-## 九、工作流决策树
+## 十、工作流决策树
 
 不知道从哪里开始？按照以下决策树判断：
 
 ```
-广泛话题需要调研？              → topic-research-workflow
-调研结果需要提炼需求？          → requirements-discovery-workflow
-范围不清楚？                    → requirements-clarification-workflow
-需要建立证据映射？              → trace-evidence-workflow
-有技术不确定性？                → create-technical-spike
-下一步是技术设计？              → technical-design-workflow
+广泛话题需要调研？              → discovery-workflow (research)
+调研结果需要提炼需求？          → discovery-workflow (requirements)
+范围不清楚？                    → discovery-workflow (clarification)
+需要建立证据映射？              → discovery-workflow (evidence)
+有技术不确定性？                → discovery-workflow (spike)
+服务需要从证据推进到设计闭环？  → design-workflow (service-delivery)
+下一步是技术设计？              → design-workflow (technical-design)
+需要设计 API 接口契约？         → design-workflow (api-contract)
 设计完了要做计划？              → Plan Implementation
-计划有了要拆切片？              → breakdown-feature-implementation
-需要独立的验证计划？            → breakdown-test
-有切片等着执行？                → Run Slice / Run Plan
-需要完整 E2E 测试和验收？        → Run E2E Acceptance
+计划有了要拆切片？              → planning-workflow (feature-breakdown)
+需要独立的验证计划？            → planning-workflow (test-breakdown)
+有切片等着执行？                → execution-workflow (implementation)
+需要完整 E2E 测试和验收？       → execution-workflow (e2e-acceptance)
 文档需要维护？                  → document-lifecycle-workflow
-测试挂了，原因不明？            → systematic-debugging
-互不依赖的任务要并行？          → dispatching-parallel-agents
+测试挂了，原因不明？            → execution-workflow (debugging)
+需要测试先行的开发方式？        → execution-workflow (tdd)
+互不依赖的任务要并行？          → execution-workflow (parallel-agents)
+需要隔离工作区？                → execution-workflow (worktrees)
 需要 Mermaid 图表渲染？         → generate-mermaid-flowchart
 需要 AI 生成封面图或插图？      → generate-ai-image
+审评反馈需要处理？              → Process Review Feedback
+准备提交评审？                  → Request Code Review
 ```
+
+完整决策树见 `.github/workflow-decision-tree.md`。
 
 ---
 
-## 十、快速上手
+## 十一、快速上手
 
 ### 1. 克隆模板
 
 把这个模板仓库复制到你的新项目中。
 
-### 2. 定制三个文件
+### 2. 安装开发工具（可选）
+
+运行 `scripts/install-agent-dev-tools.ps1`（Windows）或 `scripts/install-agent-dev-tools.sh`（macOS/Linux），一键安装 Mermaid CLI 等依赖。
+
+### 3. 定制三个文件
 
 | 文件 | 作用 | 定制内容 |
 |------|------|---------|
@@ -278,26 +359,27 @@ Copilot 加载 `topic-research-workflow` Skill，按阶段执行：
 | `AGENTS.md` | Copilot 用的仓库静态事实 | 项目结构、服务列表、运行时约束 |
 | `CLAUDE.md` | Claude Code 用的静态事实 | 同上 |
 
-### 3. 创建第一份设计文档
+### 4. 创建第一份设计文档
 
 ```
 docs/design/my-service.md  ← 用 SERVICE_DESIGN_TEMPLATE.md
 ```
 
-### 4. 开始使用 Prompt
+### 5. 开始使用 Prompt
 
 在 VS Code 的 Copilot Chat 中直接使用内置 Prompt，例如：
 
 - `Conduct Research` — 启动调研
 - `Clarify Scope` — 澄清需求
 - `Draft Technical Design` — 开始设计
+- `Design Service` — 设计一个后端服务
 - `Break Down Implementation` — 拆解切片
 - `Run Slice` — 执行一个切片
 - `Run E2E Acceptance` — 运行完整 E2E 测试并自动验收
 
 ---
 
-## 十一、适合谁？
+## 十二、适合谁？
 
 这个模板适合以下场景：
 
@@ -309,7 +391,7 @@ docs/design/my-service.md  ← 用 SERVICE_DESIGN_TEMPLATE.md
 
 ---
 
-## 十二、设计哲学
+## 十三、设计哲学
 
 这套工作流的核心信念可以总结为三句话：
 

@@ -27,9 +27,11 @@
 .github/
   copilot-instructions.md           # Copilot 的行为与工作方式规范
   workflow-decision-tree.md         # 工作流选择决策树
+  workflow-lifecycle.md             # 完整 12 阶段生命周期说明与子代理参考
   agents/                           # 由父级工作流协调调用的子代理
   prompts/                          # 一次性、窄任务入口
   skills/                           # 可复用的多步骤工作流
+assets/                             # 可视化资产（图表、文章素材）
 docs/
   README.md                         # 文档管理规范
   design/                           # 当前技术设计，作为事实来源
@@ -38,8 +40,10 @@ docs/
   status/                           # 当前待闭环项与执行状态
   reference/                        # 长期有效的技术参考资料
   templates/                        # 正式文档模板
+scripts/                            # 安装与配置脚本
 AGENTS.md                           # Copilot 使用的仓库静态事实
 CLAUDE.md                           # Claude Code 使用的仓库静态事实
+README.zh-CN.md                     # 中文 README
 ```
 
 ## 交付生命周期
@@ -48,28 +52,28 @@ CLAUDE.md                           # Claude Code 使用的仓库静态事实
 
 | 阶段 | 目的 | 对应 Skill | 快捷 Prompt |
 | --- | --- | --- | --- |
-| 1. Research | 调研主题、技术、领域问题 | `topic-research-workflow` | `Conduct Research` |
-| 2. Discover Requirements | 从调研或话题中提炼需求 | `requirements-discovery-workflow` | `Discover Requirements` |
-| 3. Clarify Scope | 澄清边界、归属、验收信号 | `requirements-clarification-workflow` | `Clarify Scope` |
-| 4. Gather Evidence | 建立证据映射 | `trace-evidence-workflow` | `Trace Evidence` |
-| 5. Resolve Uncertainty | 处理技术不确定性 | `create-technical-spike` | `Research Spike` |
-| 6. Design | 产出技术设计或接口契约 | `technical-design-workflow` | `Draft Technical Design` |
-| 7. Plan Delivery | 制定阶段或分批交付计划 | - | `Plan Implementation` |
-| 8. Break Down | 拆解为可执行交付切片 | `breakdown-feature-implementation` | `Break Down Implementation` |
-| 9. Plan Verification | 规划验证与验收覆盖 | `breakdown-test` | `Break Down Verification` |
-| 10. Execute | 编码、验证、提交 | `implementation-execution-workflow` | `Run Slice` / `Run Plan` / `Run E2E Acceptance` |
-| 11. Review | 发起评审或处理评审反馈 | - | `Request Code Review` / `Process Review Feedback` |
+| 1. Research | 调研主题、技术、领域问题 | `discovery-workflow` (research) | `Conduct Research` |
+| 2. Discover Requirements | 从调研或话题中提炼需求 | `discovery-workflow` (requirements) | `Discover Requirements` |
+| 3. Clarify Scope | 澄清边界、归属、验收信号 | `discovery-workflow` (clarification) | `Clarify Scope` |
+| 4. Gather Evidence | 建立证据映射 | `discovery-workflow` (evidence) | `Trace Evidence` |
+| 5. Resolve Uncertainty | 处理技术不确定性 | `discovery-workflow` (spike) | `Research Spike` |
+| 6. Design | 产出技术设计或接口契约 | `design-workflow` | `Draft Technical Design` |
+| 7. Plan Delivery | 制定阶段或分批交付计划 | — | `Plan Implementation` |
+| 8. Break Down | 拆解为可执行交付切片 | `planning-workflow` (feature-breakdown) | `Break Down Implementation` |
+| 9. Plan Verification | 规划验证与验收覆盖 | `planning-workflow` (test-breakdown) | `Break Down Verification` |
+| 10. Execute | 编码、验证、提交 | `execution-workflow` (implementation) | `Run Slice` / `Run Plan` / `Run E2E Acceptance` |
+| 11. Review | 发起评审或处理评审反馈 | — | `Request Code Review` / `Process Review Feedback` |
 | 12. Maintain Docs | 文档重命名、归档、清理引用 | `document-lifecycle-workflow` | `Maintain Docs` |
 
 ### 跨阶段工程能力
 
 | 能力 | 对应 Skill | 用途 |
 | --- | --- | --- |
-| 系统性调试 | `systematic-debugging` | 根因优先的调试方法 |
-| 测试驱动开发 | `test-driven-development` | 先写测试再写代码 |
-| E2E 测试与验收 | `e2e-acceptance` | 自动化全套测试执行、失败分类与验收决策 |
-| 并行代理调度 | `dispatching-parallel-agents` | 协调互不依赖的并行任务 |
-| 隔离工作区 | `using-git-worktrees` | 通过 Git worktree 隔离执行环境 |
+| 系统性调试 | `execution-workflow` (debugging) | 根因优先的调试方法 |
+| 测试驱动开发 | `execution-workflow` (tdd) | 先写测试再写代码 |
+| E2E 测试与验收 | `execution-workflow` (e2e-acceptance) | 自动化全套测试执行、失败分类与验收决策 |
+| 并行代理调度 | `execution-workflow` (parallel-agents) | 协调互不依赖的并行任务 |
+| 隔离工作区 | `execution-workflow` (worktrees) | 通过 Git worktree 隔离执行环境 |
 
 ### 可视化资产生成
 

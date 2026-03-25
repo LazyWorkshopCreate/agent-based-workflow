@@ -20,9 +20,11 @@ Clone this template, customize the project-specific sections, and start building
 .github/
   copilot-instructions.md           # Behavioral instructions for Copilot
   workflow-decision-tree.md         # Decision guide for choosing the right workflow
+  workflow-lifecycle.md             # Full 12-stage lifecycle detail and subagent reference
   agents/                           # Parent-coordinated worker subagents
   prompts/                          # One-shot slash-command entry points
   skills/                           # Multi-step repeatable workflows
+assets/                             # Visual assets (diagrams, article resources)
 docs/
   README.md                         # Documentation management rules
   design/                           # Live technical design (source of truth)
@@ -31,8 +33,10 @@ docs/
   status/                           # Active closure items and outstanding gaps
   reference/                        # Long-lived technical evidence
   templates/                        # Standard document structures
+scripts/                            # Setup and installation scripts
 AGENTS.md                           # Static repository facts (for Copilot)
 CLAUDE.md                           # Static repository facts (for Claude Code)
+README.zh-CN.md                     # Chinese README
 ```
 
 ## Delivery Lifecycle
