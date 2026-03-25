@@ -1,10 +1,11 @@
 flowchart TD
-    subgraph agents["6 个专业子代理"]
+    subgraph agents["7 个专业子代理"]
         ES["Evidence Scout<br/>只读证据收集"]
         DDD["Design Delta Drafter<br/>设计文档定向修改"]
         SBA["Slice Boundary Auditor<br/>切片边界审计"]
         DSE["Delivery Slice Executor<br/>切片完整实现"]
         VGR["Verification Gate Runner<br/>独立验证"]
+        EAR["E2E Acceptance Runner<br/>完整验收流水线"]
         DRC["Document Ref Cleanup<br/>文档引用更新"]
     end
 
@@ -21,6 +22,8 @@ flowchart TD
     Execute -->|委派| SBA
     Execute -->|委派| DSE
     Execute -->|委派| VGR
+    Execute -->|委派| EAR
+    EAR -->|委派| VGR
     Maintain -->|委派| DRC
 
     style ES fill:#e3f2fd,stroke:#1565C0
@@ -28,4 +31,5 @@ flowchart TD
     style SBA fill:#fff3e0,stroke:#E65100
     style DSE fill:#fff3e0,stroke:#E65100
     style VGR fill:#fff3e0,stroke:#E65100
+    style EAR fill:#fff3e0,stroke:#E65100
     style DRC fill:#f3e5f5,stroke:#7B1FA2

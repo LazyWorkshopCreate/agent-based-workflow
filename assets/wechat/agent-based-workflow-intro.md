@@ -157,7 +157,7 @@ Copilot 加载 `execution-workflow` 的 `implementation` 模块（plan 模式）
 2. 使用 `execution-workflow` 的 `worktrees` 模块，创建 Git worktree 隔离工作区
 3. 按顺序逐片执行——每个切片走与方式 A 相同的流程（审计 → 实现 → 验证 → commit）
 4. 每个切片完成后，记录执行日志，如遇阻塞自动切换到 debugging 模块
-5. 全部切片完成后，委派 **Verification Gate Runner** 子代理运行最终验收验证
+5. 全部切片完成后，委派 **E2E Acceptance Runner** 子代理运行最终验收验证
 6. 合并 worktree 回主分支，产出完整的执行报告
 
 **关键约束：无论哪种方式，每次只执行一个切片，每个切片一个 commit，不跨界。**
@@ -186,20 +186,21 @@ Copilot 加载 `execution-workflow` 的 `implementation` 模块（plan 模式）
 
 ---
 
-## 六、6 个专业子代理
+## 六、7 个专业子代理
 
-这套系统内置了 6 个专业子代理（Agent），它们由 Skill 或 Prompt 协调调用，**不直接面向用户**：
+这套系统内置了 7 个专业子代理（Agent），它们由 Skill 或 Prompt 协调调用，**不直接面向用户**：
 
 | 子代理 | 角色 | 谁来调用 |
-|--------|------|---------|
+|--------|------|--------|
 | **Evidence Scout** | 只读证据收集，不写代码 | `discovery-workflow` (research / evidence)、设计阶段 |
 | **Design Delta Drafter** | 对已有设计文档做定向修改 | `design-workflow` |
 | **Slice Boundary Auditor** | 执行前审计切片边界 | `execution-workflow` (implementation) |
 | **Delivery Slice Executor** | 实现一个切片的完整流程 | `execution-workflow` (implementation) |
-| **Verification Gate Runner** | 独立运行验证流程 | `execution-workflow` (implementation / e2e-acceptance) |
+| **Verification Gate Runner** | 独立运行窄范围验证 | `execution-workflow` (implementation / e2e-acceptance) |
+| **E2E Acceptance Runner** | 执行完整验收流水线：基础设施发现、多层测试、失败分类、自动修复、验收决策 | `execution-workflow` (e2e-acceptance) |
 | **Document Ref Cleanup Executor** | 文档重命名后更新引用 | `document-lifecycle-workflow` |
 
-![子代理委派模型](diagrams/subagent-delegation-ai.png)
+![子代理委派模型](diagrams/subagent-delegation.png)
 
 这种 **"父级协调 + 子代理执行"** 的模式，让每个代理的职责边界清晰，避免了"一个 Agent 什么都干"导致的范围膨胀问题。
 
