@@ -1,9 +1,0 @@
-﻿A vibrant isometric illustration of a factory pipeline depicting a software engineering workflow as an assembly line. The scene features a long factory floor from a 3/4 angle, divided into four connected workshop bays along a central conveyor belt transporting glowing digital artifacts like code blocks, documents, and test results from left to right. 
-
-**Workshop 1 (Research Bay):** Blue walls and blue floor tiles, with a tall commander robot in a captain hat and glowing blue visor on a raised platform. Two small scout robots with magnifying glasses inspect documents and reference books on workbenches.
-
-**Workshop 2 (Design Bay):** Green walls and green floor tiles, where a commander robot holding a large blueprint scroll oversees three small worker robots: one scout with a magnifying glass, one drafter robot sketching at a drafting table, and one with a ruler measuring component blocks.
-
-**Workshop 3 (Execution Bay):** Orange walls and orange floor tiles. The commander robot waves a checkered flag from a control tower, with four worker robots: one auditing with a clipboard, one assembling code blocks, one checking quality with a test tube, and one approving items with a stamp.
-
-**Workshop 4 (Maintenance Bay):** Purple walls and purple floor tiles, with a commander robot supervising at a desk. A small cleanup robot organizes filing cabinets. Overhead pipes and cables connect the workshops. All robots are cute and rounded with glowing LED eyes. The background features dark industrial tones with subtle gear patterns, all in a clean flat isometric design with vivid, distinct colors for each workshop bay. No text in the image.
