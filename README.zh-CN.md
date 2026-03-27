@@ -6,7 +6,18 @@
 
 对应英文版说明见 [README.md](README.md)。
 
-## 快速开始
+## 快速开始（2 步）
+
+1. **克隆本仓库**到本地：
+   ```bash
+   git clone https://github.com/LazyWorkshopCreate/agent-based-workflow.git
+   ```
+2. **复制克隆后的文件夹路径**，告诉你的 AI 助手：
+   > 请帮我从 `{模板目录路径}` 引入 prompts、skills、agents 和 workflow 到本项目，并结合本项目的实际情况做适配。
+
+AI 助手会读取模板结构，将相关资产复制到你的项目中，并根据你的代码库自动定制 `.github/copilot-instructions.md`、`AGENTS.md` 和 `CLAUDE.md`。
+
+## 快速开始（手动）
 
 1. 将这个模板复制到你的新项目仓库中。
 2. 编辑 `.github/copilot-instructions.md`，补齐其中的 `[PROJECT CUSTOMIZATION]` 内容，包括：

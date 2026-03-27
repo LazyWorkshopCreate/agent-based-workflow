@@ -6,7 +6,18 @@ A ready-to-use repository template for **agent-driven software development** usi
 
 Clone this template, customize the project-specific sections, and start building with a structured, stage-based delivery lifecycle powered by AI agents.
 
-## Quick Start
+## Quick Start (2 Steps)
+
+1. **Clone this repository** to your local machine:
+   ```bash
+   git clone https://github.com/LazyWorkshopCreate/agent-based-workflow.git
+   ```
+2. **Copy the cloned folder path** and tell your AI assistant:
+   > Please import prompts, skills, agents, and workflows from `{path-to-cloned-folder}` into this project, and adapt them to fit the project's actual setup.
+
+The AI assistant will read the template structure, copy the relevant assets into your project, and customize `.github/copilot-instructions.md`, `AGENTS.md`, and `CLAUDE.md` based on your codebase.
+
+## Quick Start (Manual)
 
 1. **Copy this template** into your new project repository.
 2. **Edit** `.github/copilot-instructions.md` — fill in the `[PROJECT CUSTOMIZATION]` sections with your repository purpose, code layout, service boundaries, and active working set.
